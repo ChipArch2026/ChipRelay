@@ -1,0 +1,134 @@
+{
+  "format": "chiprelay-ic251-comparison/1",
+  "created": "2026-12-20T19:38:59.780978+08:00",
+  "spectre": "sub-version  25.1.0.054",
+  "scope": "Standalone OA experiment. No SOS revisions or signoff.",
+  "cases": [
+    {
+      "revision": 1,
+      "case": "C80",
+      "points": 10009,
+      "spectreNs": [
+        1.109011001,
+        1.964691683,
+        0.554493036
+      ],
+      "ngspiceNs": [
+        1.10903,
+        1.964711,
+        0.554513
+      ],
+      "deltaPs": 0.019964,
+      "analyticErrorPs": 0.024708,
+      "netlistSHA256": "54a161530dd448debbaf4c3052e3c1bd217fda0010bf43dc8e2c27b42d2e4874",
+      "deckSHA256": "055d1b6feebb0fa24350a7aaec9d5cd1bcd098cf571f74953ff5f4b94f371a9f",
+      "waveSHA256": "75ca8d09a9b924876d7191514af19fd5f1d6d5a76ba75e3aff5f399365357183",
+      "ngLogSHA256": "47b7976c4b53d6c393deb8ffdeb2f20500d7faacaf530e0b39b7d8063228b000"
+    },
+    {
+      "revision": 1,
+      "case": "C100",
+      "points": 10009,
+      "spectreNs": [
+        1.386265383,
+        2.45586601,
+        0.693118233
+      ],
+      "ngspiceNs": [
+        1.386289,
+        2.45589,
+        0.6931422
+      ],
+      "deltaPs": 0.02399,
+      "analyticErrorPs": 0.028978,
+      "netlistSHA256": "54a161530dd448debbaf4c3052e3c1bd217fda0010bf43dc8e2c27b42d2e4874",
+      "deckSHA256": "d1f385c754a57e382f2f95d50a6d9e6349c21493d54372e4364428a2b2980789",
+      "waveSHA256": "0fcf8c17e693b4a55850bf84dd689670a4643f2bbeacc7c5316e102b4f719139",
+      "ngLogSHA256": "d43bddaed72b2e7e215b2d8e5adfb016598fc26d5646e9c6aa3333623b18b5a8"
+    },
+    {
+      "revision": 1,
+      "case": "C120",
+      "points": 10009,
+      "spectreNs": [
+        1.663520045,
+        2.947040457,
+        0.831743279
+      ],
+      "ngspiceNs": [
+        1.663548,
+        2.947068,
+        0.8317719
+      ],
+      "deltaPs": 0.028621,
+      "analyticErrorPs": 0.033338,
+      "netlistSHA256": "54a161530dd448debbaf4c3052e3c1bd217fda0010bf43dc8e2c27b42d2e4874",
+      "deckSHA256": "2e5ca7b99ab95a45f6f73304cdbc5a0439ba2f1333e9d1f447d0d7ed04a620f2",
+      "waveSHA256": "5b46af3eba8eb912032eda05428e6360b303e72627ac8f2224a52d7fca8de339",
+      "ngLogSHA256": "c06682a37028e7fb93261fe3cfc8b50b9a3a7b35a06862a34108a154bd28936e"
+    },
+    {
+      "revision": 2,
+      "case": "C80",
+      "points": 10009,
+      "spectreNs": [
+        1.663528708,
+        2.538160268,
+        0.554493036
+      ],
+      "ngspiceNs": [
+        1.663548,
+        2.53818,
+        0.554513
+      ],
+      "deltaPs": 0.019964,
+      "analyticErrorPs": 0.024708,
+      "netlistSHA256": "ca72ff99a7ef96c2d9504a5db85d6973383b207102b7178b64fe42d546509670",
+      "deckSHA256": "6a3835419539c1f4986ff592f3e29b4e6d7434588d185318ab92741aaecf54c5",
+      "waveSHA256": "b30ed5ec3a66cef338069d0ac5ed7fe0159c891c6e9f8a22bf7f5ff36ea43b4e",
+      "ngLogSHA256": "d4862cfd626c545961fbc1877e0a084f022bb2ae9b54456b86fec61821d1a092"
+    },
+    {
+      "revision": 2,
+      "case": "C100",
+      "points": 10009,
+      "spectreNs": [
+        2.079412782,
+        3.172701972,
+        0.693118233
+      ],
+      "ngspiceNs": [
+        2.079437,
+        3.172726,
+        0.6931422
+      ],
+      "deltaPs": 0.024218,
+      "analyticErrorPs": 0.028948,
+      "netlistSHA256": "ca72ff99a7ef96c2d9504a5db85d6973383b207102b7178b64fe42d546509670",
+      "deckSHA256": "9cfe2111c773af8bf06888f4166f9a633d82e69090e8ad9e3b38652fd6760484",
+      "waveSHA256": "668f50164c8881a6de7bd1c599f145d137accf23908a538dce09a0a94d389c93",
+      "ngLogSHA256": "dcc92f3021aad2f6127dcea9c53f763ffa54ba9d018c993ac32fac0ef1c25322"
+    },
+    {
+      "revision": 2,
+      "case": "C120",
+      "points": 10009,
+      "spectreNs": [
+        2.495296699,
+        3.807243624,
+        0.831743279
+      ],
+      "ngspiceNs": [
+        2.495325,
+        3.807272,
+        0.8317719
+      ],
+      "deltaPs": 0.028621,
+      "analyticErrorPs": 0.033338,
+      "netlistSHA256": "ca72ff99a7ef96c2d9504a5db85d6973383b207102b7178b64fe42d546509670",
+      "deckSHA256": "bcc4992127759eec8efe71150da242eb84841cc1a63c9d3e1595d01f6c57151e",
+      "waveSHA256": "31d5895511706cc1935975ee38a6663f17d5af4de195dfc6b59f1633500d51d1",
+      "ngLogSHA256": "0cad727b3f60fa8e75079fedc049f66de76a8328906ca0bb7200e79a178e2494"
+    }
+  ]
+}

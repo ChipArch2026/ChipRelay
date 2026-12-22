@@ -1,0 +1,67 @@
+{
+  "format": "chipskills/1",
+  "title": "RC · 双负载复测",
+  "version": "1.0",
+  "description": "2 组工况，每组 1 次分析，两轮共 4 次仿真。两组参数均已指定。",
+  "nodes": [
+    {
+      "id": "input",
+      "name": "设计参数",
+      "type": "input",
+      "config": {
+        "rows": "[\n  {\n    \"label\": \"design\",\n    \"r_ohm\": 1000,\n    \"next_r_ohm\": 500\n  }\n]"
+      },
+      "x": 24,
+      "y": 40
+    },
+    {
+      "id": "base",
+      "name": "基线仿真",
+      "type": "bench",
+      "config": {
+        "plan": "{\n  \"domain\": {\n    \"r_ohm\": [\n      500,\n      1000,\n      2000\n    ]\n  },\n  \"singleChange\": true,\n  \"cases\": [\n    {\n      \"label\": \"C100\",\n      \"c_nf\": 100\n    },\n    {\n      \"label\": \"C200\",\n      \"c_nf\": 200\n    }\n  ],\n  \"analyses\": [\n    {\n      \"net\": \"* ChipSkills RC\\nV1 in 0 PULSE(0 1 0 1n 1n 2m 4m)\\nR1 in out {{r_ohm}}\\nC1 out 0 {{c_nf}}n\",\n      \"analysis\": \".tran 0.2u 500u\",\n      \"measures\": \".meas tran v100 FIND v(out) AT=100u\"\n    }\n  ],\n  \"formulas\": \"\",\n  \"rules\": \"v100 >= 0.60\"\n}",
+        "source": "",
+        "bind": "{\"r_ohm\":\"r_ohm\"}"
+      },
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "retest",
+      "name": "候选复测",
+      "type": "bench",
+      "config": {
+        "plan": "",
+        "source": "base",
+        "bind": "{\"r_ohm\":\"next_r_ohm\"}"
+      },
+      "x": 576,
+      "y": 40
+    },
+    {
+      "id": "report",
+      "type": "report",
+      "name": "对照报告",
+      "config": {},
+      "x": 852,
+      "y": 40
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "port": "next",
+      "to": "base"
+    },
+    {
+      "from": "base",
+      "port": "next",
+      "to": "retest"
+    },
+    {
+      "from": "retest",
+      "port": "next",
+      "to": "report"
+    }
+  ]
+}

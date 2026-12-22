@@ -1,0 +1,25 @@
+[Unit]
+Description=ChipRelay simulation worker
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=chiprelay
+Group=chiprelay
+WorkingDirectory=/opt/chiprelay
+ExecStart=/usr/bin/node /opt/chiprelay/worker.cjs /etc/relay/worker.json
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=100
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

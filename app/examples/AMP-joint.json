@@ -1,0 +1,67 @@
+{
+  "format": "chipskills/1",
+  "title": "八管放大器 · 联合改参",
+  "version": "1.0",
+  "description": "允许独立调整输入对管宽度、参考电流及补偿电容。两轮采用同一测试计划。",
+  "nodes": [
+    {
+      "id": "input",
+      "name": "设计参数",
+      "type": "input",
+      "config": {
+        "rows": "[{\"label\":\"design\",\"w\":16,\"ib\":24,\"cc\":2,\"w2\":12,\"ib2\":12,\"cc2\":3}]"
+      },
+      "x": 24,
+      "y": 40
+    },
+    {
+      "id": "base",
+      "name": "基线仿真",
+      "type": "bench",
+      "config": {
+        "plan": "{\n  \"domain\": {\n    \"w_um\": [\n      8,\n      10,\n      12,\n      16\n    ],\n    \"ib_ua\": [\n      12,\n      16,\n      20,\n      24\n    ],\n    \"cc_pf\": [\n      2,\n      2.5,\n      3,\n      4\n    ]\n  },\n  \"singleChange\": false,\n  \"cases\": [\n    {\n      \"label\": \"5 pF\",\n      \"cl_pf\": 5\n    },\n    {\n      \"label\": \"8 pF\",\n      \"cl_pf\": 8\n    },\n    {\n      \"label\": \"16 pF\",\n      \"cl_pf\": 16\n    }\n  ],\n  \"analyses\": [\n    {\n      \"net\": \".temp 27\\n.options reltol=1e-6 vntol=1e-9 abstol=1e-14\\n.model Tn NMOS (LEVEL=1 VTO=0.45 KP=200u LAMBDA=0.04)\\n.model Tp PMOS (LEVEL=1 VTO=-0.45 KP=100u LAMBDA=0.04)\\nVDD rail 0 1.8\\nIref rail bias {{ib_ua}}u\\nM8 bias bias 0 0 Tn W=10u L=1u\\nM5 tail bias 0 0 Tn W=10u L=1u\\nM1 vd vm tail 0 Tn W={{w_um}}u L=1u\\nM2 vx vp tail 0 Tn W={{w_um}}u L=1u\\nM3 vd vd rail rail Tp W=20u L=1u\\nM4 vx vd rail rail Tp W=20u L=1u\\nM6 out vx rail rail Tp W=320u L=1u\\nM7 out bias 0 0 Tn W=80u L=1u\\nCC vx out {{cc_pf}}p\\nCL out 0 {{cl_pf}}p\\nVIN vp 0 DC 0.9 AC 1\\nEbuf sense 0 out 0 1\\nRfb sense vm 1Meg\\nCfb vm 0 10k\",\n      \"analysis\": \".ac dec 200 1 1G\",\n      \"measures\": \".meas ac vlow FIND v(out) AT=1\\n.meas ac gain_db FIND vdb(out) AT=1\\n.meas ac cross_hz WHEN vdb(out)=0 FALL=1\\n.meas ac phase_rad FIND vp(out) WHEN vdb(out)=0 FALL=1\",\n      \"combine\": \"reset\"\n    },\n    {\n      \"net\": \".temp 27\\n.options reltol=1e-6 vntol=1e-9 abstol=1e-14\\n.model Tn NMOS (LEVEL=1 VTO=0.45 KP=200u LAMBDA=0.04)\\n.model Tp PMOS (LEVEL=1 VTO=-0.45 KP=100u LAMBDA=0.04)\\nVDD rail 0 1.8\\nIref rail bias {{ib_ua}}u\\nM8 bias bias 0 0 Tn W=10u L=1u\\nM5 tail bias 0 0 Tn W=10u L=1u\\nM1 vd out tail 0 Tn W={{w_um}}u L=1u\\nM2 vx vp tail 0 Tn W={{w_um}}u L=1u\\nM3 vd vd rail rail Tp W=20u L=1u\\nM4 vx vd rail rail Tp W=20u L=1u\\nM6 out vx rail rail Tp W=320u L=1u\\nM7 out bias 0 0 Tn W=80u L=1u\\nCC vx out {{cc_pf}}p\\nCL out 0 {{cl_pf}}p\\nVIN vp 0 PWL(0 0.9 10n 0.9 11n 1 310n 1)\",\n      \"analysis\": \".tran 0.1n 310n 0 0.1n\",\n      \"measures\": \".meas tran peak_v MAX v(out) FROM=10n TO=300n\\n.meas tran late_hi_v MAX v(out) FROM=200n TO=300n\\n.meas tran late_lo_v MIN v(out) FROM=200n TO=300n\\n.meas tran idle_v FIND v(out) AT=5n\\n.meas tran idle_a FIND i(VDD) AT=5n\\n.meas tran out_10ns FIND v(out) AT=10n\\n.meas tran out_12ns FIND v(out) AT=12n\\n.meas tran out_15ns FIND v(out) AT=15n\\n.meas tran out_20ns FIND v(out) AT=20n\\n.meas tran out_25ns FIND v(out) AT=25n\\n.meas tran out_30ns FIND v(out) AT=30n\\n.meas tran out_35ns FIND v(out) AT=35n\\n.meas tran out_40ns FIND v(out) AT=40n\\n.meas tran out_45ns FIND v(out) AT=45n\\n.meas tran out_50ns FIND v(out) AT=50n\\n.meas tran out_55ns FIND v(out) AT=55n\\n.meas tran out_60ns FIND v(out) AT=60n\\n.meas tran out_65ns FIND v(out) AT=65n\\n.meas tran out_70ns FIND v(out) AT=70n\\n.meas tran out_75ns FIND v(out) AT=75n\\n.meas tran out_80ns FIND v(out) AT=80n\\n.meas tran out_85ns FIND v(out) AT=85n\\n.meas tran out_90ns FIND v(out) AT=90n\\n.meas tran out_95ns FIND v(out) AT=95n\\n.meas tran out_100ns FIND v(out) AT=100n\\n.meas tran out_110ns FIND v(out) AT=110n\\n.meas tran out_120ns FIND v(out) AT=120n\\n.meas tran out_130ns FIND v(out) AT=130n\\n.meas tran out_140ns FIND v(out) AT=140n\\n.meas tran out_150ns FIND v(out) AT=150n\\n.meas tran out_160ns FIND v(out) AT=160n\\n.meas tran out_180ns FIND v(out) AT=180n\\n.meas tran out_200ns FIND v(out) AT=200n\\n.meas tran out_220ns FIND v(out) AT=220n\\n.meas tran out_240ns FIND v(out) AT=240n\\n.meas tran out_260ns FIND v(out) AT=260n\\n.meas tran out_280ns FIND v(out) AT=280n\\n.meas tran out_300ns FIND v(out) AT=300n\",\n      \"combine\": \"append\"\n    }\n  ],\n  \"formulas\": \"ugbw_mhz = cross_hz / 1e6\\npm_deg = 180 + phase_rad * 57.29577951308232\\novershoot_pct = max(0, (peak_v - 1) * 1000)\\nwindow_err_pct = max(abs(late_hi_v - 1), abs(late_lo_v - 1)) * 1000\\npower_uw = abs(idle_a) * 1.8e6\\nbias_err_mv = abs(idle_v - 0.9) * 1000\",\n  \"rules\": \"gain_db >= 50\\nugbw_mhz >= 5\\npm_deg >= 60\\novershoot_pct <= 6\\nwindow_err_pct <= 0.1\\npower_uw <= 400\\nbias_err_mv <= 5\"\n}",
+        "source": "",
+        "bind": "{\"w_um\":\"w\",\"ib_ua\":\"ib\",\"cc_pf\":\"cc\"}"
+      },
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "retest",
+      "name": "候选复测",
+      "type": "bench",
+      "config": {
+        "plan": "",
+        "source": "base",
+        "bind": "{\"w_um\":\"w2\",\"ib_ua\":\"ib2\",\"cc_pf\":\"cc2\"}"
+      },
+      "x": 576,
+      "y": 40
+    },
+    {
+      "id": "report",
+      "type": "report",
+      "name": "对照报告",
+      "config": {},
+      "x": 852,
+      "y": 40
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "port": "next",
+      "to": "base"
+    },
+    {
+      "from": "base",
+      "port": "next",
+      "to": "retest"
+    },
+    {
+      "from": "retest",
+      "port": "next",
+      "to": "report"
+    }
+  ]
+}

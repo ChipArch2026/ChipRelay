@@ -1,0 +1,46 @@
+{
+  "format": "relay-study/1",
+  "name": "RC 驱动与建立",
+  "revision": "RC1",
+  "variables": {
+    "r_ohm": [
+      1000,
+      500,
+      330,
+      250,
+      220
+    ]
+  },
+  "conditions": {
+    "c_nf": [
+      100,
+      200
+    ]
+  },
+  "analyses": [
+    {
+      "net": "* ChipSkills RC\nV1 in 0 PULSE(0 1 0 1n 1n 2m 4m)\nR1 in out {{r_ohm}}\nC1 out 0 {{c_nf}}n",
+      "analysis": ".tran 0.2u 500u",
+      "measures": ".meas tran v100 FIND v(out) AT=100u\n.meas tran idrive_min MIN i(V1) FROM=0 TO=100u"
+    }
+  ],
+  "metrics": [
+    {
+      "key": "V100",
+      "formula": "v100",
+      "unit": "V",
+      "op": ">=",
+      "limit": 0.6
+    },
+    {
+      "key": "Peak",
+      "formula": "-1000*idrive_min",
+      "unit": "mA",
+      "op": "<=",
+      "limit": 4.5,
+      "target": 4
+    }
+  ],
+  "objective": "V100",
+  "rounds": 5
+}

@@ -1,0 +1,64 @@
+{
+  "format": "chiprelay-pilot-measurements/1",
+  "revision": 1,
+  "cases": [
+    {
+      "case": "C80",
+      "ns": [
+        1.10903,
+        1.964711,
+        0.554513
+      ],
+      "logSHA256": "6d8023d2f39c72848b6d9cd4efc1d46bfd6eae07243df873ce037b2973144fd2"
+    },
+    {
+      "case": "C100",
+      "ns": [
+        1.386289,
+        2.45589,
+        0.6931422
+      ],
+      "logSHA256": "48f70b9aed986f3ffaf66b8138e9ddf85e0e23a0bec435a14ca31c18ce84698b"
+    },
+    {
+      "case": "C120",
+      "ns": [
+        1.663548,
+        2.947068,
+        0.8317719
+      ],
+      "logSHA256": "65bfd78eaa63d5783d278795fd1e155ed7c27883225dd911ea8c2aacdc23ef3b"
+    }
+  ],
+  "maxErrorPs": 0.005489,
+  "objects": {
+    "design/filter.inc": "f923eab0378f14480d1a42786177aec03d5e81ff2c16d92cb38ee5750a013974",
+    "design/receiver.inc": "489805f36f2fe3767435d839a86601a15e453815da36ad1ae6df2080dc663cf1",
+    "design/reference.inc": "3be76f295700040ca5f14fa4b29449fbf1485c8ee6c7018258b3dba67a637c83",
+    "bench/C80.cir": "dd9455156135eed3a7c8d3e511a7ae1a9e48ea38e5fbf302315f24b173ac5162",
+    "bench/C100.cir": "aee38184d02f4efdd55fc701d3de4c59a9718a17d3d14987e7eacaa2fb1b6952",
+    "bench/C120.cir": "0d4e8b658d02566f173d22b609c6efaadc416408de925404d3d52f1a96119863"
+  },
+  "modules": [
+    {
+      "name": "输入滤波",
+      "id": "M1",
+      "limitNs": 3.0,
+      "deps": []
+    },
+    {
+      "name": "接收端响应",
+      "id": "M2",
+      "limitNs": 4.5,
+      "deps": [
+        "M1"
+      ]
+    },
+    {
+      "name": "独立参考通道",
+      "id": "M3",
+      "limitNs": 1.0,
+      "deps": []
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+ "format": "chiprelay-sky/1",
+ "model": "5efa041a988893c1a3580d0ecd57870ea3146b27741c7d42b56baaa336b9549e",
+ "core": "e1f626c9e873be9f1e3cba1b1b84f66c128df4d569e8c26671f4b2277bbf3d8c",
+ "recipe": "98e65fb74dc9d33015d9a692f01430ee55868ff32b210cc27104990ed2f7bc5f",
+ "ib": 12,
+ "cc": 2,
+ "rz": 6800,
+ "mode": "mm",
+ "limits": {
+  "gain_db": [
+   ">=",
+   50
+  ],
+  "ugbw_mhz": [
+   ">=",
+   5
+  ],
+  "pm_deg": [
+   ">=",
+   60
+  ],
+  "overshoot_pct": [
+   "<=",
+   6
+  ],
+  "error_pct": [
+   "<=",
+   0.1
+  ],
+  "power_uw": [
+   "<=",
+   400
+  ],
+  "offset_mv": [
+   "<=",
+   5
+  ]
+ },
+ "jobs": [
+  [
+   "tt_mm",
+   1800,
+   27,
+   41001
+  ],
+  [
+   "tt_mm",
+   1800,
+   27,
+   41002
+  ],
+  [
+   "tt_mm",
+   1800,
+   27,
+   41003
+  ]
+ ],
+ "loads": [
+  16
+ ],
+ "simulator": "ngspice-46 : Circuit level simulation program",
+ "stage": "post",
+ "results": [
+  {
+   "case": [
+    "tt_mm",
+    1800,
+    27,
+    41001
+   ],
+   "rows": [
+    {
+     "load": 16,
+     "gain_db": 81.91555704936222,
+     "ugbw_mhz": 7.332963948773821,
+     "pm_deg": 67.87600313583106,
+     "overshoot_pct": 0,
+     "error_pct": 4.591541626056128,
+     "power_uw": 213.63155960659438,
+     "offset_mv": 4.556937123284088,
+     "signed_mv": -4.556937123284088
+    }
+   ],
+   "files": {
+    "bench.cir": "4253d5b90c1dd830db30ceba2e3d630a7937ef8433cc7ae1bd873b5b572cdc77",
+    ".spiceinit": "4ee4d530473e1304b7ba6bef1920a90af8b4d20ff2fdd76c7ef88e5f566d47ba",
+    "a16.txt": "fe176144de1526f0c159d8adc8db381010ff70c9de94c8a8ecc6b653aabf10ff",
+    "t16.txt": "10f1c9e894e02b1802fa9406306398bf0b8e1a20d9151ec233779b8357c37246"
+   }
+  },
+  {
+   "case": [
+    "tt_mm",
+    1800,
+    27,
+    41002
+   ],
+   "rows": [
+    {
+     "load": 16,
+     "gain_db": 81.86243181022172,
+     "ugbw_mhz": 6.922745663580581,
+     "pm_deg": 68.907565195238,
+     "overshoot_pct": 0,
+     "error_pct": 3.4644262641811974,
+     "power_uw": 213.682362606084,
+     "offset_mv": 3.406464163484002,
+     "signed_mv": -3.406464163484002
+    }
+   ],
+   "files": {
+    "bench.cir": "4253d5b90c1dd830db30ceba2e3d630a7937ef8433cc7ae1bd873b5b572cdc77",
+    ".spiceinit": "897309714a2fb1f27e64b739e25a74e2d7e2fe9eaa8b3586fc006cf0fd0db648",
+    "a16.txt": "714500882eaa91ccef8eabd30c8d71bbc7cc44abe317dfd34247c6bfa293cc16",
+    "t16.txt": "92d4ed85ca6f967ccd95c46e01ed674719e5ccac16115ed6efe4b303a7bbee39"
+   }
+  },
+  {
+   "case": [
+    "tt_mm",
+    1800,
+    27,
+    41003
+   ],
+   "rows": [
+    {
+     "load": 16,
+     "gain_db": 81.8774773718211,
+     "ugbw_mhz": 7.418060263391497,
+     "pm_deg": 68.34999802042117,
+     "overshoot_pct": 0,
+     "error_pct": 1.5245920258670775,
+     "power_uw": 218.5039403682816,
+     "offset_mv": 1.4934440129840132,
+     "signed_mv": -1.4934440129840132
+    }
+   ],
+   "files": {
+    "bench.cir": "4253d5b90c1dd830db30ceba2e3d630a7937ef8433cc7ae1bd873b5b572cdc77",
+    ".spiceinit": "24fb222b09c2217880aee0919253b736ab019f1f05e4dedcff14e06e25d28c6f",
+    "a16.txt": "578cf5ccfcad9d01dbdfd5a6e925577b07358e5f8de1a0a3ad2194b9b1853f1f",
+    "t16.txt": "358717644b9749a0a97659d853b259d5d504d4cbf8a74f6168b15405a3ebe79b"
+   }
+  }
+ ],
+ "checksum": "1c3073f0a18ad062920b23face09d665804ef4c21bd37db91d7067cbe4c28bca"
+}

@@ -1,0 +1,30 @@
+[Unit]
+Description=ChipRelay application replicas
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=chiprelay
+Group=chiprelay
+WorkingDirectory=/opt/chiprelay
+StateDirectory=chiprelay
+Environment=RELAY_ENTERPRISE=/etc/relay/server.json
+Environment=RELAY_DATA=/var/lib/chiprelay/active
+Environment=RELAY_REPLICAS=2
+EnvironmentFile=-/etc/relay/site.env
+ExecStart=/usr/bin/node /opt/chiprelay/cluster.cjs
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=100
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

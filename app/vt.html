@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="relay" content="RELAY_SESSION"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>ChipRelay · 多工况验证</title><link rel="icon" href="data:,"><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="vt.css"></head>
+<body><header><div><strong><i></i>ChipRelay</strong><span>多工况验证</span><small id="origin"></small></div></header>
+<main><div class="between"><div><h1>八管放大器 · 工作范围</h1><p>3 档电压 × 3 个温度 × 3 档负载　/　每个候选 189 项检查</p></div>
+<div class="actions"><button id="warmSample">保留历史最佳</button><button id="aiSample">AI 反馈实测</button><button id="sample">Spectre 实测</button><button id="ng">ngspice 实测</button><button id="open">导入 JSON</button><button id="json">导出 JSON</button><button id="csv">明细 CSV</button><button id="print">打印</button><input id="file" hidden type="file" accept=".json"></div></div>
+<details id="run"><summary>新建离线验证 · ngspice 46</summary>
+<p>选择一至三组参数。在本浏览器中依次执行交流和瞬态分析，每组 54 次。计算完成后可导出记录，原有文件不会被改写。</p>
+<div id="proposals"></div><div class="actions"><button id="start" class="primary">开始验证</button><button id="cancel" hidden>停止</button><span id="progress" role="status"></span></div></details>
+<details id="auto"><summary>最差工况反馈 · 自动优化</summary>
+<p id="localHint">运行 start-native.cmd，打开 <a href="http://127.0.0.1:15736/feedback">本机自动优化页面</a>。本功能使用内置 ngspice 和可选的本机模型，无需 WSL。</p>
+<div id="autoPanel" hidden><p>每轮仿真 27 个工况，复算日志后用七项最差值及其位置选择下一组。达到最少轮数且已有全工况达标方案时自动停止。</p>
+<div class="rowopts"><label>选点<select id="strategy"><option value="model">本机大模型</option><option value="rules">工程规则</option></select></label>
+<label>至少<input id="minimum" type="number" min="1" max="10" value="3"></label><label>最多<input id="rounds" type="number" min="1" max="10" value="5"></label>
+<label>功耗上限 µW<input id="power" type="number" min="1" max="400" value="250"></label>
+<label>交越下限 MHz<input id="speed" type="number" min="5" value="5"></label></div>
+<label class="confirm"><input id="warm" type="checkbox" checked> 以随包 ngspice 全工况达标候选中带宽最高的一组为起点，重新仿真后再选点。取消勾选使用上方第一行。</label><p>模型会收到参数、备选值和最差工况摘要。发送范围限本机。页面关闭后请重新启动实验。</p>
+<button id="begin" class="primary">确认并开始优化</button> <button id="halt" hidden>停止</button> <span id="autoState" role="status"></span></div></details>
+<div id="error" role="alert"></div><div id="view"></div>
+<footer>固定 MOS1 教学模型，输入为 0.9 → 1.0 V 阶跃。各负载分别检查增益、交越频率、相位裕度、过冲、窗口误差、静态功耗和初始偏差。未覆盖工艺角、失配、寄生或可靠性。原生仿真可在 start-native.cmd 页面发起，完成后在此导入 JSON。</footer></main>
+<script src="fflate.js"></script><script src="engine.js"></script><script src="measure.js"></script><script src="native-record.js"></script><script src="vt-record.js"></script><script src="vt-seed.js"></script><script src="vt-browser.js"></script><script src="vt.js"></script></body></html>

@@ -1,0 +1,60 @@
+.cb-page{font-variant-numeric:tabular-nums}
+.cb-tools,.cb-tools>div,.cb-points,.cb-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cb-tools,.cb-note{justify-content:space-between}
+.cb-tools{margin:0 0 15px}
+.cb-tools button,.cb-points button{margin:0;white-space:normal}
+.cb-tools button.chosen,.cb-points button.chosen{background:#e0f4ec;border-color:#a8d2c1;padding:8px 13px;color:#0a5c47}
+.cb-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:22px 0}
+.cb-kpis>div{padding:0 21px;border-right:1px solid #deebe5;min-width:0}
+.cb-kpis>div:last-child{border:none}
+.cb-kpis span,.cb-foot{font-size:13px;color:#516c63}
+.cb-kpis b{display:block;font:600 33px/1.35 Arial,sans-serif;color:#105344;margin:5px 0}
+.cb-kpis em{font-size:16px;font-style:normal;color:#657a71}
+.cb-kpis .cb-bad,.cb-bad{color:#ac401e}
+.cb-note{padding:11px 21px;background:#fff2e6;color:#8e4219;font-size:13px}
+.cb-note div{flex:1 1 260px}
+.cb-note.cb-pass{background:#e7f6ee;color:#105344}
+.cb-note .link{color:inherit;font-size:13px}
+.cb-num{font-weight:600;font-size:14px}
+.cb-points{padding:12px 21px}
+.cb-points button,.cb-points button.chosen{font-weight:500;font-size:13px;padding:6px 10px}
+.cb-meter{width:110px;max-width:100%;height:7px;border-radius:5px;background:#deebe6;overflow:hidden}
+.cb-meter i{display:block;height:100%;background:#268269;border-radius:4px}
+.cb-meter i.over{background:#da6a38}
+.cb-page th,.cb-page td{padding-block:10px}
+.cb-page .cap>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cb-page .cap button{margin:0}
+.cb-page .scroll button.chosen{white-space:normal}
+.cb-page .scroll td:first-child{min-width:145px}
+.cb-foot{padding:12px 20px;background:#f8fbfa}
+.cb-help{color:#19634f}
+.cb-basis{padding-block:2px}
+.cb-basis .row>div:last-child{flex:0 1 72%}
+.cb-edit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.cb-edit input:disabled{background:#f2f5f4}
+.cb-preview{background:#eef7f3;margin:12px 0;padding:12px;border-radius:6px;line-height:1.7}
+.cb-check input{display:inline;width:auto;margin:0 6px 0 0}
+.cb-empty{line-height:1.85}
+@media(max-width:760px){
+ .cb-modules table,.cb-modules tbody{display:block}
+ .cb-modules thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cb-modules tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 14px;padding:12px 14px;border-top:1px solid #deebe5}
+ .cb-page .cb-modules td,.cb-page .cb-modules td:first-child{min-width:0;padding:0;border:0}
+ .cb-modules td:before{display:block;font-size:12px;color:#57756b;margin-bottom:3px}
+ .cb-modules td:nth-child(2):before{content:"工程上限"}
+ .cb-modules td:nth-child(3):before{content:"分配额"}
+ .cb-modules td:nth-child(4):before{content:"当前工况读数"}
+ .cb-modules td:nth-child(5):before{content:"额度使用率"}
+ .cb-modules td:nth-child(6){align-self:center}
+ .cb-modules td:nth-child(7){grid-column:2;grid-row:1;text-align:right}
+ .cb-modules td:nth-child(2){grid-column:1;grid-row:4}
+ .cb-modules td:nth-child(3){grid-column:1;grid-row:2}
+ .cb-modules td:nth-child(4){grid-column:2;grid-row:2}
+ .cb-modules td:nth-child(5){grid-column:1;grid-row:3}
+ .cb-modules td:nth-child(6){grid-column:2;grid-row:3}
+ .cb-modules td:nth-child(2){grid-column:1/3}
+ .cb-modules td:nth-child(2):before,.cb-modules td:nth-child(2) small{display:inline;margin-right:5px}
+ .cb-modules td:nth-child(2) small{margin-left:5px}
+}
+@media(max-width:1090px){.cb-kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:19px}.cb-kpis>div:nth-child(2){border:0}}
+@media(max-width:660px){.cb-kpis{padding:16px 0}.cb-kpis>div{padding:0 13px}.cb-kpis b{font-size:25px}.cb-kpis em{font-size:13px}.cb-note,.cb-points,.cb-foot{padding:10px 13px}.cb-page button{font-size:13px}.cb-page .cap{gap:12px}.cb-page .cap .tag{padding:5px 7px}.cb-edit{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.cb-basis .row>div:last-child{flex:1 1 100%}}

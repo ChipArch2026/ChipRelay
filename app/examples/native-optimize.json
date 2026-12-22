@@ -1,0 +1,12 @@
+{
+  "start": {
+    "w": 16,
+    "ib": 24,
+    "cc": 2
+  },
+  "power": 250,
+  "speed": 5,
+  "rounds": 6,
+  "minimum": 3,
+  "mode": "model"
+}

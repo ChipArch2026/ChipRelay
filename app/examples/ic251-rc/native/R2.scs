@@ -1,0 +1,13 @@
+
+// Library name: CR_IC251_RC
+// Cell name: rc_frontend_R2
+// View name: schematic
+Vstep (in 0) vsource type=pulse val0=0 val1=1 period=55n delay=1n rise=1p \
+        fall=1p width=25n
+Rref (in ref) resistor r=1k
+Rrecv (buf recv) resistor r=1k
+Rfilter (in filt) resistor r=1.5k
+Cref (ref 0) capacitor c=1p
+Crecv (recv 0) capacitor c=1p
+Cfilter (filt 0) capacitor c=2p
+Ebuf (buf 0 filt 0) vcvs gain=1

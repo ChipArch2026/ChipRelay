@@ -1,0 +1,23 @@
+{
+  "origin": "https://relay.example.org",
+  "bind": "127.0.0.1",
+  "ca": "/etc/relay/ca.pem",
+  "key": "/etc/relay/service.key",
+  "cert": "/etc/relay/service.pem",
+  "issuer": "https://identity.example.org",
+  "people": {
+    "subject-A": "设计甲",
+    "subject-B": "复核乙"
+  },
+  "gateways": [
+    "<gateway-fingerprint>"
+  ],
+  "workers": {
+    "<worker-fingerprint>": {
+      "name": "compute01",
+      "projects": [
+        "<project-id>"
+      ]
+    }
+  }
+}

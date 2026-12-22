@@ -1,0 +1,110 @@
+{
+  "format": "chiprelay-vt-round/1",
+  "id": "r03",
+  "params": {
+    "w": 8,
+    "ib": 12,
+    "cc": 2
+  },
+  "netlist": "9b2f484e7358c19bdb1b841763e3f3726604745a650c7745d8757d05e8c28fa9",
+  "grid": [
+    {
+      "key": "v1620_t-40",
+      "mv": 1620,
+      "temp": -40
+    },
+    {
+      "key": "v1620_t27",
+      "mv": 1620,
+      "temp": 27
+    },
+    {
+      "key": "v1620_t85",
+      "mv": 1620,
+      "temp": 85
+    },
+    {
+      "key": "v1800_t-40",
+      "mv": 1800,
+      "temp": -40
+    },
+    {
+      "key": "v1800_t27",
+      "mv": 1800,
+      "temp": 27
+    },
+    {
+      "key": "v1800_t85",
+      "mv": 1800,
+      "temp": 85
+    },
+    {
+      "key": "v1980_t-40",
+      "mv": 1980,
+      "temp": -40
+    },
+    {
+      "key": "v1980_t27",
+      "mv": 1980,
+      "temp": 27
+    },
+    {
+      "key": "v1980_t85",
+      "mv": 1980,
+      "temp": 85
+    }
+  ],
+  "loads": [
+    5,
+    8,
+    16
+  ],
+  "limits": {
+    "gain_db": [
+      ">=",
+      50
+    ],
+    "ugbw_mhz": [
+      ">=",
+      5
+    ],
+    "pm_deg": [
+      ">=",
+      60
+    ],
+    "overshoot_pct": [
+      "<=",
+      6
+    ],
+    "error_pct": [
+      "<=",
+      0.1
+    ],
+    "power_uw": [
+      "<=",
+      400
+    ],
+    "offset_mv": [
+      "<=",
+      5
+    ]
+  },
+  "model": "MOS1",
+  "created": "2026-12-16T03:08:24.478120+00:00",
+  "recipe": {
+    "measure.py": "bfbdafecbb5bdc8ced60483dc44868ba5593d2cd9fbae3775c2cb257c05a42c1",
+    "verify.py": "e3ce1a8fb09a9025b0a49f0139e8320d58e03749f9b6828e27cd63bb35f3d799",
+    "recheck.py": "7d016b3c11d688b30a99630ff055daca2feef458831f505998d5aeae9c554fca",
+    "vt.py": "811eb83806fdb62fe52d1fb521f76c1c9193d8648f0fde5025fa966a83598048"
+  },
+  "command": [
+    "spectre",
+    "harness.spectre",
+    "-format",
+    "psfascii",
+    "-raw",
+    "psf",
+    "+log",
+    "spectre.log"
+  ]
+}

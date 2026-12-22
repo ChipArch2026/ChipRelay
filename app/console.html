@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>ChipRelay · 晶体管级优化</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="relay" content="RELAY_SESSION"><link rel="stylesheet" href="console.css"></head>
+<body><header><div><strong><i></i>ChipRelay</strong><span>晶体管级优化</span><small id="mode">离线实验记录</small></div></header>
+<main><div class="between"><div><h1>八管放大器 · 多轮优化</h1><p>Virtuoso 原理图　/　Spectre　/　1.8 V　/　27 °C　/　5、8、16 pF</p></div><div class="actions"><select id="past" hidden aria-label="选择运行记录"></select><button id="save">导出 JSON</button><button id="print">打印报告</button></div></div>
+<aside id="offline">这里可以查看随包的真实实验记录。要连接本机 EDA，请运行 <b>start-native.cmd</b>，打开 <a href="http://127.0.0.1:15736/">本机优化页面</a>。</aside>
+<aside id="robust" hidden><a href="/feedback" target="_blank" rel="noopener">按 27 个工况自动优化 ↗</a>　每轮先测量 189 项，再由本机模型或工程规则选点。</aside><details id="panel" hidden><summary>新建原生任务</summary>
+<form><div class="grid">
+<label>操作<select name="op"><option value="run">多轮联合优化</option><option value="snapshot">读取原理图</option><option value="copy">复制并改参</option></select></label>
+<label>原理图来源<select name="source"><option value="">内置 RelayAmp</option><option value="custom">指定本机库与 cell</option></select></label>
+</div><section id="custom" hidden><div class="grid"><label>Linux 上的 cds.lib<input name="cds" placeholder="/home/user/design/cds.lib"></label><label>库名<input name="lib"></label><label>Cell 名<input name="cell"></label></div><p>只读取获准使用的已保存 schematic。使用自定义库时请核对依赖与回调。自动优化限兼容 RelayAmp 的器件、端口和模型。</p></section>
+<section id="copy" hidden><label>改参清单 · 每行一项<textarea name="edits" rows="3" placeholder="M1.w=10u"></textarea></label><p>修改写入独立的候选库。源 cell 保留。读回及网表校验结果在完成后显示。</p></section>
+<section id="go"><div class="grid"><label>输入管宽度 (µm)<select name="w"></select></label><label>偏置 (µA)<select name="ib"></select></label><label>补偿 (pF)<select name="cc"></select></label></div>
+<div class="grid"><label>功耗上限 (µW)<input type="number" step="any" min="0.01" max="400" name="power" value="250"></label><label>最低交越频率 (MHz)<input type="number" min="5" step="any" name="speed" value="5"></label><label>选点策略<select name="mode"><option value="model">本机大模型</option><option value="rules">仅工程规则</option></select></label>
+<label>至少验证轮数<input name="minimum" type="number" value="3" min="1" max="30"></label><label>最多验证轮数<input name="rounds" type="number" value="6" min="1" max="30"></label></div>
+<p>固定 3 种负载与 7 项判据。优先满足全部门限与目标，再提高最差交越频率。模型只接收参数、候选与最差读数，不能执行代码或更改判据。</p></section>
+<label class="confirm"><input type="checkbox" name="confirm" required> 已核对来源、参数和授权，允许本机创建副本并执行选定的 EDA 任务。</label><button class="primary" id="start">开始执行</button></form></details>
+<details id="vtLaunch" hidden><summary>对所选记录执行多工况复验</summary><p>复用已核对的原生网表。每个候选串行调用 Spectre 9 次，覆盖 27 种电压、温度与负载组合。停止请求在当前候选完成后生效。</p><div id="vtItems"></div><label class="confirm"><input id="vtAgree" type="checkbox"> 已确认所选候选和本机仿真授权</label><button id="vtGo" class="primary">运行多工况验证</button></details>
+<div id="error" role="alert"></div><div class="between"><p id="status"></p><button id="stop" hidden>本轮结束后停止</button></div><div id="results"></div>
+<footer>仅覆盖所列测试条件。示例使用教学 MOS1 模型，未覆盖工艺角、失配、版图寄生与可靠性。候选保存在独立库中，需工程师复核后再用于设计。</footer></main>
+<script src="sample.js"></script><script src="console.js"></script></body></html>

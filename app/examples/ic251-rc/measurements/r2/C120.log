@@ -1,0 +1,46 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: chiprelay rc front end - test data only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                           0
+filt                                         0
+buf                                          0
+recv                                         0
+ref                                          0
+ebuf#branch                                  0
+vstep#branch                                 0
+
+
+No. of Data Rows : 10016
+
+  Measurements for Transient Analysis
+
+td1                 =  2.495325e-09 targ=  3.495825e-09 trig=  1.000500e-09
+td2                 =  3.807272e-09 targ=  4.807772e-09 trig=  1.000500e-09
+td3                 =  8.317719e-10 targ=  1.832272e-09 trig=  1.000500e-09
+
+
+Total analysis time (seconds) = 0.076
+
+Total elapsed time (seconds) = 0.120 
+
+Total DRAM available = 7803.656 MB.
+DRAM currently available = 3339.832 MB.
+Maximum ngspice program size =   18.453 MB.
+Current ngspice program size =   11.887 MB.
+
+Shared ngspice pages =    9.926 MB.
+Text (code) pages =    5.496 MB.
+Stack = 0 bytes.
+Library pages =    2.367 MB.
+

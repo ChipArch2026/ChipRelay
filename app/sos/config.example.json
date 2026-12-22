@@ -1,0 +1,28 @@
+{
+  "transport": "local",
+  "timeoutMs": 120000,
+  "projects": {
+    "CHIP_A": {
+      "owner": "design_lead",
+      "envFile": "/etc/relay/sos-environment.sh",
+      "root": "/srv/relay-wa/chip_a",
+      "server": "EDA_SOS",
+      "project": "chip_a",
+      "objects": [
+        {
+          "mid": "M1",
+          "path": "design/clock.cir"
+        },
+        {
+          "mid": "M1",
+          "path": "verification/clock_test.scs"
+        },
+        {
+          "mid": "M2",
+          "path": "design/divider.cir"
+        }
+      ],
+      "allowDownload": false
+    }
+  }
+}

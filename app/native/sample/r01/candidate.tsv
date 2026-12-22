@@ -1,0 +1,78 @@
+V	Relay_6b3fbb9325b0	CR_r01	schematic
+T	vp	input	vp
+T	vm	input	vm
+T	vdd	inputOutput	vdd
+T	vss	inputOutput	vss
+T	out	output	out
+I	M7	analogLib	nmos4	symbol
+N	M7	D	"out"
+N	M7	B	"vss"
+N	M7	G	"bias"
+N	M7	S	"vss"
+P	M7	w	"80u"
+P	M7	model	"Tn"
+P	M7	l	"1u"
+I	M2	analogLib	nmos4	symbol
+N	M2	D	"vx"
+N	M2	B	"vss"
+N	M2	G	"vp"
+N	M2	S	"tail"
+P	M2	w	"16u"
+P	M2	model	"Tn"
+P	M2	l	"1u"
+I	M1	analogLib	nmos4	symbol
+N	M1	D	"vd"
+N	M1	B	"vss"
+N	M1	G	"vm"
+N	M1	S	"tail"
+P	M1	w	"16u"
+P	M1	model	"Tn"
+P	M1	l	"1u"
+I	M5	analogLib	nmos4	symbol
+N	M5	D	"tail"
+N	M5	B	"vss"
+N	M5	G	"bias"
+N	M5	S	"vss"
+P	M5	w	"10u"
+P	M5	model	"Tn"
+P	M5	l	"1u"
+I	M8	analogLib	nmos4	symbol
+N	M8	D	"bias"
+N	M8	B	"vss"
+N	M8	G	"bias"
+N	M8	S	"vss"
+P	M8	w	"10u"
+P	M8	model	"Tn"
+P	M8	l	"1u"
+I	M6	analogLib	pmos4	symbol
+N	M6	D	"out"
+N	M6	B	"vdd"
+N	M6	G	"vx"
+N	M6	S	"vdd"
+P	M6	w	"320u"
+P	M6	model	"Tp"
+P	M6	l	"1u"
+I	M4	analogLib	pmos4	symbol
+N	M4	D	"vx"
+N	M4	B	"vdd"
+N	M4	G	"vd"
+N	M4	S	"vdd"
+P	M4	w	"20u"
+P	M4	model	"Tp"
+P	M4	l	"1u"
+I	M3	analogLib	pmos4	symbol
+N	M3	D	"vd"
+N	M3	B	"vdd"
+N	M3	G	"vd"
+N	M3	S	"vdd"
+P	M3	w	"20u"
+P	M3	model	"Tp"
+P	M3	l	"1u"
+I	CC	analogLib	cap	symbol
+N	CC	MINUS	"out"
+N	CC	PLUS	"vx"
+P	CC	c	"2p"
+I	Iref	analogLib	idc	symbol
+N	Iref	PLUS	"vdd"
+N	Iref	MINUS	"bias"
+P	Iref	idc	"24u"

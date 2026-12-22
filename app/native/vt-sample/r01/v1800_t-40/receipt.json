@@ -1,0 +1,48 @@
+{
+  "key": "v1800_t-40",
+  "mv": 1800,
+  "temp": -40,
+  "cases": [
+    {
+      "load_pf": 5,
+      "gain_db": 100.52643013685669,
+      "ugbw_mhz": 26.24108881814661,
+      "pm_deg": 74.68128438490096,
+      "overshoot_pct": 0,
+      "error_pct": 0.0018376468287062409,
+      "power_uw": 435.10240062739746,
+      "offset_mv": 0.0013599507218131635,
+      "pass": false
+    },
+    {
+      "load_pf": 8,
+      "gain_db": 100.52643009343558,
+      "ugbw_mhz": 25.59101957562928,
+      "pm_deg": 69.02998769660863,
+      "overshoot_pct": 0.4024072600929962,
+      "error_pct": 0.0018376468308156646,
+      "power_uw": 435.1024006273987,
+      "offset_mv": 0.0013599507208139627,
+      "pass": false
+    },
+    {
+      "load_pf": 16,
+      "gain_db": 100.52642997757879,
+      "ugbw_mhz": 23.42070910196311,
+      "pm_deg": 57.4368535207542,
+      "overshoot_pct": 5.930304681130982,
+      "error_pct": 0.0018376529125063712,
+      "power_uw": 435.10240062737137,
+      "offset_mv": 0.0013599507210360073,
+      "pass": false
+    }
+  ],
+  "version": "25.1.0.054",
+  "sha256": {
+    "harness.spectre": "c149a68b2a3f4db5d2d886ff19c33478a82b52a365bb99fa39c8e9a5499d8b6d",
+    "metrics.json": "258cbe5521ce219aad6464235c6632430d10ce19164855ba981e3e564bba1ec0",
+    "waveforms.csv": "adb29d1770d947ac4acdb2c3b5e8155118bec8d4af0e20e9291ef61a3a356625",
+    "ac.csv": "7b1217f8e6485fe49b5c5ae5efc2e4e6c343434eb6b7a780a8ac1b0034968f91",
+    "spectre.log": "18401f844532e244019cd31817b318843dce07e5afd440331c84b8bd966fbb69"
+  }
+}

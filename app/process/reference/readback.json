@@ -1,0 +1,14 @@
+{
+  "scope": "M2-M4 access sites and ports only. Not device LVS or DRC.",
+  "gds": "33a5ef3928ca265752becb828d6e87394b1036d7fb6989a5cf446b15af58d62f",
+  "top": "RELAY8",
+  "devices": 30,
+  "nets": 9,
+  "pins": 120,
+  "ports": 7,
+  "stored": 5511,
+  "polygons": 5511,
+  "opens": 0,
+  "shorts": 0,
+  "seconds": 0.819
+}

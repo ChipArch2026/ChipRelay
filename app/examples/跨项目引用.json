@@ -1,0 +1,234 @@
+{
+  "format": "chiprelay-1",
+  "events": [
+    {
+      "a": {
+        "kind": "create",
+        "pid": "Pbfec4d3625a54a4b",
+        "name": "低功耗传感器前端",
+        "goal": "核对两级运放在 16 pF 下的相位裕度与交越频率，兼顾基准源温度误差。"
+      },
+      "user": "本地用户",
+      "time": "2026-12-15T14:54:04.032Z"
+    },
+    {
+      "a": {
+        "kind": "outline",
+        "draft": {
+          "binding": "Pbfec4d3625a54a4b.p1|AFE05.M2.F8.r2.a0",
+          "memoryRefs": [
+            "AFE05.M2.F8.r2.a0"
+          ],
+          "modules": [
+            {
+              "name": "前置放大器",
+              "deps": [],
+              "basis": "教学演示 · 参考历史负载，按本项目 65° 要求重新验证。",
+              "cases": [
+                "16 pF"
+              ],
+              "metrics": [
+                {
+                  "key": "pm_deg",
+                  "op": ">=",
+                  "limit": 65,
+                  "unit": "°"
+                }
+              ]
+            }
+          ]
+        },
+        "confirm": true,
+        "history": [
+          {
+            "key": "AFE05.M2.F8.r2.a0",
+            "pid": "AFE05",
+            "project": "精密采集前端",
+            "demo": true,
+            "mid": "M2",
+            "module": "前置放大器",
+            "v": 1,
+            "kind": "failure",
+            "status": "复测待复核",
+            "rule": "16 pF · 相位裕度　57.4902 ° → 61.5759 °（≥60 °）",
+            "scope": "ChipSkills 公开教学记录 · 两级运放，MOS1 模型。按 checks.csv 的三档负载和七项指标复核。补偿电容从 2 pF 改为 2.5 pF。",
+            "binding": "AFE05.M2.v1",
+            "rev": "AMP-A · Cc = 2 pF",
+            "index": 1,
+            "pass": 20,
+            "total": 21,
+            "follow": {
+              "index": 2,
+              "rev": "AMP-B · Cc = 2.5 pF",
+              "pass": 21,
+              "total": 21
+            },
+            "samples": [
+              {
+                "id": "E9",
+                "case": "16 pF",
+                "key": "pm_deg",
+                "unit": "°",
+                "op": ">=",
+                "limit": 60,
+                "value": 57.49016424512739,
+                "error": "超限",
+                "after": 61.57592628220529,
+                "afterError": ""
+              },
+              {
+                "id": "E6",
+                "case": "16 pF",
+                "key": "ugbw_mhz",
+                "unit": "MHz",
+                "op": ">=",
+                "limit": 5,
+                "value": 13.8343,
+                "error": "",
+                "after": 11.488,
+                "afterError": ""
+              },
+              {
+                "id": "E3",
+                "case": "16 pF",
+                "key": "gain_db",
+                "unit": "dB",
+                "op": ">=",
+                "limit": 50,
+                "value": 103.213,
+                "error": "",
+                "after": 103.212,
+                "afterError": ""
+              },
+              {
+                "id": "E12",
+                "case": "16 pF",
+                "key": "overshoot_pct",
+                "unit": "%",
+                "op": "<=",
+                "limit": 6,
+                "value": 5.239999999999911,
+                "error": "",
+                "after": 3.0799999999999716,
+                "afterError": ""
+              }
+            ]
+          }
+        ]
+      },
+      "user": "本地用户",
+      "time": "2026-12-15T14:54:09.458Z"
+    },
+    {
+      "a": {
+        "kind": "run",
+        "id": "M1",
+        "csv": "\"绑定版本\",\"工况\",\"指标\",\"单位\",\"实测\",\"执行状态\",\"来源\"\r\n\"Pbfec4d3625a54a4b.M1.v1\",\"16 pF\",\"pm_deg\",\"°\",\"63\",\"OK\",\"示例记录\"",
+        "file": "example.csv",
+        "round": "",
+        "revision": "教学合成读数 · 版本 A",
+        "binding": "Pbfec4d3625a54a4b.M1.v1",
+        "confirm": true
+      },
+      "user": "本地用户",
+      "time": "2026-12-15T14:54:10.841Z"
+    },
+    {
+      "a": {
+        "kind": "task",
+        "id": "M1",
+        "owner": "本地用户",
+        "body": "核对 16 pF 的测试条件和提取窗口，保持其他变量不变，复测并提交完整记录。",
+        "ai": {
+          "binding": "Pbfec4d3625a54a4b.M1.v1.r1.p3|AFE05.M2.F8.r2.a0",
+          "memoryRefs": [
+            "AFE05.M2.F8.r2.a0"
+          ],
+          "refs": [
+            "E1"
+          ],
+          "finding": "规则示例 · 16 pF 的 pm_deg 超限，需核对工况边界。",
+          "action": "核对 16 pF 的测试条件和提取窗口，保持其他变量不变，复测并提交完整记录。"
+        },
+        "history": [
+          {
+            "key": "AFE05.M2.F8.r2.a0",
+            "pid": "AFE05",
+            "project": "精密采集前端",
+            "demo": true,
+            "mid": "M2",
+            "module": "前置放大器",
+            "v": 1,
+            "kind": "failure",
+            "status": "复测待复核",
+            "rule": "16 pF · 相位裕度　57.4902 ° → 61.5759 °（≥60 °）",
+            "scope": "ChipSkills 公开教学记录 · 两级运放，MOS1 模型。按 checks.csv 的三档负载和七项指标复核。补偿电容从 2 pF 改为 2.5 pF。",
+            "binding": "AFE05.M2.v1",
+            "rev": "AMP-A · Cc = 2 pF",
+            "index": 1,
+            "pass": 20,
+            "total": 21,
+            "follow": {
+              "index": 2,
+              "rev": "AMP-B · Cc = 2.5 pF",
+              "pass": 21,
+              "total": 21
+            },
+            "samples": [
+              {
+                "id": "E9",
+                "case": "16 pF",
+                "key": "pm_deg",
+                "unit": "°",
+                "op": ">=",
+                "limit": 60,
+                "value": 57.49016424512739,
+                "error": "超限",
+                "after": 61.57592628220529,
+                "afterError": ""
+              },
+              {
+                "id": "E6",
+                "case": "16 pF",
+                "key": "ugbw_mhz",
+                "unit": "MHz",
+                "op": ">=",
+                "limit": 5,
+                "value": 13.8343,
+                "error": "",
+                "after": 11.488,
+                "afterError": ""
+              },
+              {
+                "id": "E3",
+                "case": "16 pF",
+                "key": "gain_db",
+                "unit": "dB",
+                "op": ">=",
+                "limit": 50,
+                "value": 103.213,
+                "error": "",
+                "after": 103.212,
+                "afterError": ""
+              },
+              {
+                "id": "E12",
+                "case": "16 pF",
+                "key": "overshoot_pct",
+                "unit": "%",
+                "op": "<=",
+                "limit": 6,
+                "value": 5.239999999999911,
+                "error": "",
+                "after": 3.0799999999999716,
+                "afterError": ""
+              }
+            ]
+          }
+        ]
+      },
+      "user": "本地用户",
+      "time": "2026-12-15T14:54:15.046Z"
+    }
+  ]
+}

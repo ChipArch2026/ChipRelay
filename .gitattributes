@@ -1,0 +1,5 @@
+# Preserve the exact bytes listed in app/SHA256SUMS.txt on all platforms.
+app/** -text
+docs/*.jpg binary
+/README.md text eol=lf
+

@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>项目交接 · RC 负载验证</title><style>body{font:15px/1.7 system-ui,sans-serif;color:#1c3431;max-width:1100px;padding:32px;margin:auto;overflow-wrap:anywhere}article{border-top:2px solid #18836c;margin:28px 0}h1,h2{color:#075947}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px;border:1px solid #dce6e3}button{color:#23433c;background:none;border:0}.bad,.loss{color:#b52f26}tr{break-inside:avoid}.trialCard{padding:12px;border:1px solid #ccc;margin:10px 0}.trialStats{display:flex;gap:16px;flex-wrap:wrap;margin-block:12px}.trialStats strong{display:block}.scroller{overflow:auto}small{color:#5a706a}.trialCompare{padding:14px;background:#f5f9f7;margin:18px 0}.batchBoard{border:1px solid #d5e3dc;margin-top:16px;padding:14px}.batchLead{background:#ecf6f1;padding:12px}.batchBoard small,.trialCompare small{display:block}.trialCompare td,.trialCompare th{white-space:nowrap}.gain{color:#096650}.verdict{color:#095c49}.blocked{color:#a0371b}summary{font-weight:bold;cursor:pointer}details{margin-block:10px}@media(max-width:620px){body{padding:12px}}@media print{.scroller{overflow:visible}table{font-size:10px}.trialCard{break-before:page}.trialCompare td,.trialCompare th{white-space:normal}}</style>
+ <small>芯构 / ChipRelay　·　团队空间　·　2026/12/15 22:23:13</small><h1>RC 负载验证</h1><p>在两档负载下检查阶跃后 100 µs 的输出电压</p><p>按当前冻结计划复核，未覆盖项、模型准确性和整芯片签核需另行验证。</p>
+ <article><h2>RC · 双负载建立时间对照 · V1　已复核</h2><p>负责人　工程甲　上游　无</p><p>RC · 双负载建立时间对照 · 1.0
+1 V 阶跃，100 nF 和 200 nF 负载，100 µs 时检查输出电压。原流程先运行 1 kΩ 与 500 Ω，随后可独立比较 375 Ω 和 250 Ω。</p><p>本次复核仅覆盖 100 µs 输出电压。驱动电流和输出阻抗未验证。</p><p>评审记录 · 工程丙 · 本次复核仅覆盖 100 µs 输出电压。驱动电流和输出阻抗未验证。</p>
+ <p>2/2 项通过 · R4 · AI 提案对照 · 候选复测 / ChipRelay-P132fda8c4f99475c-M1-V1-12-2.zip / 候选复测 / P132fda8c4f99475c.M1.v1</p><div class="scroller"><table><thead><tr><th>验证指标</th><th>验收要求</th><th>C100</th><th>C200</th><th>最差裕量</th></tr></thead><tbody><tr><td><b>v100</b></td><td>≥ 0.6 V</td><td><button title="E1 · 通过 · 3" class="reading " disabled>0.981684</button></td><td><button title="E2 · 通过 · 4" class="reading " disabled>0.864664</button></td><td class="gain">+0.264664 V</td></tr></tbody></table></div>
+ <section class="batchBoard">
+ <div class="split"><div><small>批量对照 #12　·　V1 / R4　·　工程乙</small><h3>R4 · AI 提案对照</h3></div><span class="badge done">已采用 #12-2</span></div>
+ <div class="batchLead"><div><b>v100　≥ 0.6 V</b><p>#12-2 的最差工况裕量在合格候选中最大。</p></div>
+ <div><b>2 / 2 已复算</b><small>8 / 8 次分析</small></div></div>
+ <div class="scroller"><table><thead><tr><th>设计方案</th><th>最差工况 · v100</th><th>裕量变化 (V)</th><th>通过项</th><th>结论</th></tr></thead>
+ <tbody><tr><td>原设计 R4</td><td>0.632119 V<small>C200</small></td><td>—</td><td>2/2</td><td>基线</td></tr><tr><td><b>电阻 (Ω)　500 → 375</b><small>#12-1　v100 · C200　预计 0.736403 V</small></td>
+  <td>0.736401 V<small>C200</small></td>
+  <td class="gain">+0.104282</td>
+  <td>2/2<small>0 项裕量缩小</small></td>
+  <td><span class="">可比较</span>
+  <small>未入选</small>
+  </td></tr><tr><td><b>电阻 (Ω)　500 → 250</b><small>#12-2　v100 · C200　预计 0.864665 V</small></td>
+  <td>0.864664 V<small>C200</small></td>
+  <td class="gain">+0.232545</td>
+  <td>2/2<small>0 项裕量缩小</small></td>
+  <td><span class="gain">裕量最大</span>
+  <small>已采用</small>
+  </td></tr></tbody></table></div>
+ <p class="hint">按每个方案在所有工况中的最小裕量比较。裕量变化相对原设计，正值表示改善。</p>
+ <p class="hint">决定 · 工程甲　用 250 Ω 检查建立速度的上界。驱动能力需另行验证。</p>
+ 
+ </section><details class="trialCompare" open><summary>方案对比　·　V1 / R4　·　2 个实验</summary>
+  <p class="hint">下方小字为候选减去原设计的读数差。红色表示裕量缩小，超限单独标出。</p>
+  <div class="scroller"><table><thead><tr><th>方案</th><th>通过项</th><th>v100<small>C200 · V</small></th><th>v100<small>C100 · V</small></th><th>决定</th></tr></thead><tbody>
+   <tr><td>原设计 R4</td><td class="">2/2</td>
+   <td class="">0.632119</td><td class="">0.864664</td>
+   <td>基线</td></tr><tr><td>#12-1　电阻 (Ω)　500 → 375</td><td class="">2/2</td>
+   <td class="">0.736401<small class="gain">+0.104282</small></td><td class="">0.930516<small class="gain">+0.065852</small></td>
+   <td>未入选</td></tr><tr><td>#12-2　电阻 (Ω)　500 → 250</td><td class="">2/2</td>
+   <td class="">0.864664<small class="gain">+0.232545</small></td><td class="">0.981684<small class="gain">+0.11702</small></td>
+   <td>已采用</td></tr></tbody></table></div></details><details class="trialCompare" open><summary>方案对比　·　V1 / R2　·　1 个实验</summary>
+  <p class="hint">下方小字为候选减去原设计的读数差。红色表示裕量缩小，超限单独标出。</p>
+  <div class="scroller"><table><thead><tr><th>方案</th><th>通过项</th><th>v100<small>C200 · V</small></th><th>v100<small>C100 · V</small></th><th>决定</th></tr></thead><tbody>
+   <tr><td>原设计 R2</td><td class="">2/2</td>
+   <td class="">0.632119</td><td class="">0.864664</td>
+   <td>基线</td></tr><tr><td>#7　电阻 (Ω)　500 → 1000</td><td class="loss">1/2</td>
+   <td class="loss">0.393468<small class="loss">超限 · -0.238651</small></td><td class="">0.632119<small class="loss">-0.232545</small></td>
+   <td>保留原设计</td></tr></tbody></table></div></details><p>验证单 #3 · 已回传 · 工程乙 / RC-A · run-01 / P132fda8c4f99475c.M1.v1 · 电阻从 1 kΩ 改为 500 Ω，核对 100 nF、200 nF 两种负载。 · 已复算 4 份日志，逐轮通过 1/2 → 2/2</p><div class="trialCard"><div class="split"><div><small>实验 #7　·　基于 V1 / R2　·　外部提案 · r_ohm = 1000　·　工程乙</small>
+ <h3>电阻 (Ω)　500 → 1000</h3></div><span class="badge fail">保留原设计</span></div>
+ <p>测试用反例，检验提高电阻能否改善 100 µs 读数。</p><p class="hint">关注　更大的时间常数可能使建立变慢。</p>
+ <div class="trialFocus">E2　C200 · v100</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.72 <small>V</small></strong></div><div><small>候选实测</small><strong>0.393468 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.326532 <small>V</small></strong></div></div>
+ <div class="verdict blocked"><b>暂不能采用 · 候选未达标 · 1 项，目标读数没有改善</b>
+ <p>基线 2/2　→　候选 1/2　·　2 项裕量缩小　·　4 份日志已核对</p>
+ <p>C200 · v100　0.632119 → 0.393468 V　要求 ≥ 0.6 V</p>
+ </div>
+ <details open><summary>逐项对照 · 2 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>v100 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.393468</b></td><td class="loss">-0.238651</td><td class="loss">超限</td></tr><tr><td>v100 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.632119</b></td><td class="loss">-0.232545</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 工程甲 · 12/15 22:22　时间常数增大，原设计继续有效。</p>
+ </div><p>验证单 #10 · 已回传 · 工程甲 / RC 内置复验 / P132fda8c4f99475c.M1.v1 · 对照外部仿真结果 · 已复算 4 份日志，逐轮通过 1/2 → 2/2</p><div class="trialCard"><div class="split"><div><small>实验 #12-1　·　基于 V1 / R4　·　R4 · AI 提案对照　·　工程乙</small>
+ <h3>电阻 (Ω)　500 → 375</h3></div><span class="badge done">未入选</span></div>
+ <p>按一阶 RC 阶跃响应估算，减小 R 可缩短建立时间。</p><p class="hint">关注　1 V 理想阶跃的初始电流随电阻减小而上升，当前计划未检查驱动能力。</p>
+ <div class="trialFocus">E2　C200 · v100</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.736403 <small>V</small></strong></div><div><small>候选实测</small><strong>0.736401 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.00000186188 <small>V</small></strong></div></div>
+ <div class="verdict "><b>全部门限通过 · 目标改善</b>
+ <p>基线 2/2　→　候选 2/2　·　0 项裕量缩小　·　4 份日志已核对</p>
+ 
+ </div>
+ <details open><summary>逐项对照 · 2 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>v100 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.736401</b></td><td class="gain">+0.104282</td><td class="">通过</td></tr><tr><td>v100 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.930516</b></td><td class="gain">+0.065852</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 工程甲 · 12/15 22:23　用 250 Ω 检查建立速度的上界。驱动能力需另行验证。</p>
+ </div><div class="trialCard"><div class="split"><div><small>实验 #12-2　·　基于 V1 / R4　·　R4 · AI 提案对照　·　工程乙</small>
+ <h3>电阻 (Ω)　500 → 250</h3></div><span class="badge done">已采用</span></div>
+ <p>按一阶 RC 阶跃响应估算，减小 R 可缩短建立时间。</p><p class="hint">关注　1 V 理想阶跃的初始电流随电阻减小而上升，当前计划未检查驱动能力。</p>
+ <div class="trialFocus">E2　C200 · v100</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.864665 <small>V</small></strong></div><div><small>候选实测</small><strong>0.864664 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-7.16763e-7 <small>V</small></strong></div></div>
+ <div class="verdict "><b>全部门限通过 · 目标改善</b>
+ <p>基线 2/2　→　候选 2/2　·　0 项裕量缩小　·　4 份日志已核对</p>
+ 
+ </div>
+ <details open><summary>逐项对照 · 2 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>v100 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.864664</b></td><td class="gain">+0.232545</td><td class="">通过</td></tr><tr><td>v100 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.981684</b></td><td class="gain">+0.11702</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 工程甲 · 12/15 22:23　用 250 Ω 检查建立速度的上界。驱动能力需另行验证。</p>
+ </div>
+ </article>
+ <h2>设计经验</h2><h2>变更记录</h2><p>#1　12/15 22:22 · 工程甲 ·  · 建立项目 · 在两档负载下检查阶跃后 100 µs 的输出电压</p><p>#2　12/15 22:22 · 工程甲 · RC · 双负载建立时间对照 · 冻结规格 V1 · </p><p>#3　12/15 22:22 · 工程甲 · RC · 双负载建立时间对照 · 下发验证单 #3 · 工程乙 · RC-A · run-01 · 4 次分析</p><p>#4　12/15 22:22 · 工程乙 · RC · 双负载建立时间对照 · 接收验证单 #3 · 4 份日志 · RC-A · run-01 · 基线仿真 1/2 → 候选复测 2/2</p><p>#5　12/15 22:22 · 工程甲 · RC · 双负载建立时间对照 · 提交复核 · 请核对两个电容负载的测量窗口及限值</p><p>#6　12/15 22:22 · 工程丙 · RC · 双负载建立时间对照 · 独立复核通过 · 100 µs 时两档负载电压均不低于 0.60 V，复测符合要求。</p><p>#7　12/15 22:22 · 工程甲 · RC · 双负载建立时间对照 · 冻结设计实验 #7 · 外部提案 · r_ohm = 1000 · r_ohm 变为 1000 · v100 预测 0.72 V</p><p>#8　12/15 22:22 · 工程乙 · RC · 双负载建立时间对照 · 复算设计实验 #7 · 候选未达标 · 1 项，目标读数没有改善</p><p>#9　12/15 22:22 · 工程甲 · RC · 双负载建立时间对照 · 保留原设计 · 实验 #7 · 时间常数增大，原设计继续有效。</p><p>#10　12/15 22:22 · 工程甲 · RC · 双负载建立时间对照 · 下发验证单 #10 · 工程甲 · RC 内置复验 · 4 次分析</p><p>#11　12/15 22:23 · 工程甲 · RC · 双负载建立时间对照 · 接收验证单 #10 · 4 份日志 · RC 内置复验 · 基线仿真 1/2 → 候选复测 2/2</p><p>#12　12/15 22:23 · 工程甲 · RC · 双负载建立时间对照 · 冻结批量对照 #12 · 2 个方案 · R4 · AI 提案对照 · R4 · 按最差工况比较 v100 · 8 次分析</p><p>#13　12/15 22:23 · 工程乙 · RC · 双负载建立时间对照 · 复算设计实验 #12-1 · 候选满足所有门限，等待工程师决策</p><p>#14　12/15 22:23 · 工程乙 · RC · 双负载建立时间对照 · 复算设计实验 #12-2 · 候选满足所有门限，等待工程师决策</p><p>#15　12/15 22:23 · 工程甲 · RC · 双负载建立时间对照 · 采用候选 · 实验 #12-2 · 用 250 Ω 检查建立速度的上界。驱动能力需另行验证。</p><p>#16　12/15 22:23 · 工程甲 · RC · 双负载建立时间对照 · 提交复核 · 请独立核对两档负载的阶跃采样。</p><p>#17　12/15 22:23 · 工程丙 · RC · 双负载建立时间对照 · 独立复核通过 · 本次复核仅覆盖 100 µs 输出电压。驱动电流和输出阻抗未验证。</p></html>

@@ -1,0 +1,46 @@
+{
+  "schema": "mc-check/2",
+  "process": "sky130A",
+  "top": "RELAY8",
+  "polygons": 5511,
+  "devices": 30,
+  "drc": 0,
+  "lvs": true,
+  "dimensions": true,
+  "pins": true,
+  "pex": {
+    "resistors": 215,
+    "capacitors": 132,
+    "nets": [
+      9,
+      9,
+      5
+    ],
+    "electrical_nets": 9,
+    "processed": 9
+  },
+  "pex_complete": true,
+  "hashes": {
+    "layout.gds": "33a5ef3928ca265752becb828d6e87394b1036d7fb6989a5cf446b15af58d62f",
+    "source.spice": "44a8b2127ad5f2bb3c09f0750da114f97052d78ec9653997107b05d7a4095235",
+    "extracted.spice": "cb527e64b3ac363014134353f3c267694b52e877ea9265a35a115289c75471e5",
+    "magic.log": "8d1b0b9623be1b0db78bd6b182b9956b24f6ce001f2e0be5366098d2ab13c318",
+    "netgen.log": "55d2d0c4f05f8854bcd845cd36412ddc3e682935c98ad0afe8851b7d95b606e0",
+    "lvs.log": "3465cfb9c90cc99a71e76b8e8fda79936d197c143d92f3f344e858c3ad1f467f",
+    "post.spice": "2b86d95c6bdb026b236d154860a5a61d082779c4cfd3e36171d16badd8744adf",
+    "run.tcl": "a5e365fe4f877d22ba840e7f58474f390f118ff9b40662f82e97cd04b5acaabf",
+    "ext.spice": "cb527e64b3ac363014134353f3c267694b52e877ea9265a35a115289c75471e5",
+    "pex.spice": "4a4d0bf71a2e212dee0f8f474b60b464c51960724358bc42a791fa24690fe2c3",
+    "rc.spice": "e1f626c9e873be9f1e3cba1b1b84f66c128df4d569e8c26671f4b2277bbf3d8c",
+    "RELAY8.ext": "580692fcf81df5fe3cfa848a6be7e995da8c35a09cea08d0b81a39cd55a28c75",
+    "process.json": "56c31ea4bc90c797b61af333cafb474cd296c6a57863ae7330f8a71da5c17b5b"
+  },
+  "rules": {
+    "sky130A.magicrc": "e8374676fbef7d6301274977b881c8f3ec7c8e4465f974c0e0558daa95949c38",
+    "sky130A_setup.tcl": "3b2e4eddc57b1d8dc531d95086a2c21b86709907ede11fcac676f37d501787e9",
+    "sky130A.tech": "5ee53b96094fe144145bf1216627672747366ec9bef9f2f848304a9a0c77427e",
+    "sky130A.tcl": "48d2111c3246cbbed88bca5cf479dd8edc4ce4629d5241cca4102368765da69a"
+  },
+  "scope": "Magic drc(full), Netgen LVS, Magic extresist reduced RC. No foundry signoff.",
+  "adapter": "open_pdks"
+}

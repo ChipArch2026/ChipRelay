@@ -1,0 +1,92 @@
+'use strict';
+const assert=require('node:assert/strict'),P=require('../portfolio'),R=require('../product'),T=require('../tech-review'),S=require('../skills'),snap=require('../snapshot.cjs');
+const {withModel,prep,helper}=require('./skills.cjs'),path=require('node:path'),{DatabaseSync}=require('node:sqlite');
+async function test(q){
+ const {boss,lead,designer,reviewer,manage,api,apply,root,restart,plan}=q;
+ const project=async()=> (await api(boss,'portfolio')).projects.find(p=>p.pid==='A');
+ const spec={kind:'productPlan',name:'锁定时间',mid:'M1',key:'lock',op:'<=',limit:28,stage:3,conditions:['Nom','Cold','125 °C'],source:'PRD R4 §6',reason:'工业版新增高温',due:P.add(P.today(),3)};
+ await prep(q,'A');await prep(q,'B');
+ const enterprise={...await project(),requireProducts:true};
+ const emptyStage={...enterprise.state,profile:{...enterprise.state.profile,stage:3}};
+ assert.match(R.blockers(emptyStage,enterprise).join(),/登记/);
+ assert.throws(()=>R.plan({...spec,stage:5},enterprise),/流片评审/);
+ assert.deepEqual(R.blockers(emptyStage,{...enterprise,requireProducts:false}),[]);
+ await manage('A',designer,spec,403);
+ await manage('A',boss,{...spec,conditions:['Nom','Nom']},400);
+ await manage('A',boss,spec);
+ const vote={kind:'productDecision',id:'PR001',revision:1,approve:true,reason:'独立确认必要边界'};
+ await manage('A',boss,vote,403);
+ await manage('A',reviewer,vote);
+ await manage('A',reviewer,vote,409);
+ let p=await project(),v=R.evaluate(p.state,p)[0];
+ assert.equal(v.missing,1,JSON.stringify(v));assert.equal(v.failed,1);
+ assert.equal(v.rows[1].margin,-7);assert.equal(v.rows[0].value,25);
+ assert.equal(v.rows[2].problem,'未列入工程计划');assert.equal(R.tasks(p.state,p).length,2);
+ assert.equal(T.scan(p.state,p).find(x=>x.type==='product').level,0);
+ assert(R.blockers(p.state,p).length);
+ assert.throws(()=>P.apply(p.state,{kind:'submitStage',reason:'attempt'},{...p,actor:boss,time:new Date().toISOString()}));
+ const {read,write,release}=helper(q);
+ const version=await release();
+ await write(boss,'share',{version,target:'B',enable:true});
+ for(const pid of ['A','B']){
+  await write(designer,'bind',{version},pid);
+  await write(designer,'run',{version,mode:'rule'},pid)
+ }
+ const rec=(await read(reviewer,'A',true)).history[0];
+ const fb={mid:'M1',version,run:rec.id,outcome:'solved',reference:'复核记录 R2',reason:'改版后锁定读数下降',process:'P1',topology:'时序计数'};
+ await write(designer,'feedback',fb,'A',403);
+ await write(reviewer,'feedback',fb,'A',409);
+ await write(reviewer,'feedback',fb,'B',403);
+ let usage=(await read(boss)).library.find(v=>v.id===version).usage;
+ assert.equal(usage.projects,2);assert.equal(usage.runs,2);assert.equal(usage.solved,0);
+ assert.equal((await read(lead,'B')).library.find(v=>v.id===version).usage.projects,1);
+ const binding=p.mods[0].electrical.binding;
+ const csv=['绑定版本,工况,指标,单位,实测,执行状态,来源',binding+',Nom,lock,cyc,24,OK,retest-1',binding+',Cold,lock,cyc,27,OK,retest-2'].join('\n');
+ await apply('A',designer,{kind:'run',id:'M1',csv,binding,file:'clock.csv',revision:'R2'});
+ await apply('A',designer,{kind:'submit',id:'M1',comment:'复测达标'});await apply('A',reviewer,{kind:'approve',id:'M1',comment:'确认版本与原始数据'});
+ await write(reviewer,'feedback',fb);await write(reviewer,'feedback',fb,'A',409);
+ assert.equal((await read(boss)).library.find(v=>v.id===version).usage.solved,1);
+ await write(designer,'submit',{mid:'M1',fromRun:fb.run,spec:{name:'复测候选',body:'确认锁定计数边沿，比较两次测量',description:'复查计数',type:'limit',match:'lock'}});
+ const candidate=(await read(reviewer)).library.find(x=>x.fromRun===fb.run);
+ assert(candidate.canReview&&!candidate.active);
+ p=await project();assert.equal(R.tasks(p.state,p).length,1);assert.equal(p.mods[0].code,'done');
+ assert.equal(R.blockers(p.state,p).length,1);
+ await manage('A',boss,{...spec,id:'PR001',revision:1,conditions:['Nom','Cold'],reason:'测试修改产品要求'});
+ p=await project();assert.equal(R.evaluate(p.state,p)[0].label,'待独立审核');
+ await manage('A',reviewer,{...vote,revision:2},400);
+ await manage('A',reviewer,{...vote,revision:2,confirmChange:true,disposition:'permanent',changeRef:'PRD 批准范围变更 CR-2'});
+ p=await project();assert.equal(R.evaluate(p.state,p)[0].label,'变更后满足');assert.equal(R.tasks(p.state,p).length,0);
+ assert.deepEqual([R.baseline(p.state,p).required,R.baseline(p.state,p).measured,R.baseline(p.state,p).removed],[3,2,1]);
+ const clone=structuredClone(p);clone.mods[0].productRows.push(clone.mods[0].productRows[0]);assert.equal(R.evaluate(clone.state,clone)[0].missing,1);
+ await apply('A',designer,{kind:'plan',id:'M1',plan:plan(2),reason:'测量定义修订'});
+ p=await project();assert.equal(R.evaluate(p.state,p)[0].missing,2);assert(R.blockers(p.state,p).length);
+ // Restore the full industrial requirement and close it with a new engineering run.
+ await manage('A',boss,{...spec,id:'PR001',revision:2,reason:'重新纳入高温要求'});
+ await manage('A',reviewer,{...vote,revision:3});
+ await apply('A',designer,{kind:'plan',id:'M1',plan:{...plan(3),cases:spec.conditions},reason:'工程计划扩展到高温'});
+ const E=require('../circuit-policy');
+ await manage('A',designer,{kind:'contract',mid:'M1',fields:Object.fromEntries(Object.keys(E.fields).map(k=>[k,'QA3-'+k])),reason:'确认高温复验条件'});
+ await manage('A',reviewer,{kind:'contractDecision',mid:'M1',approve:true,reason:'逐项核对新计划'});
+ const b3=(await project()).mods[0].electrical.binding;
+ const full=['绑定版本,工况,指标,单位,实测,执行状态,来源',...spec.conditions.map((c,i)=>[b3,c,'lock','cyc',26+i,'OK','full-'+i].join(','))].join('\n');
+ await apply('A',designer,{kind:'run',id:'M1',csv:full,binding:b3,file:'full.csv',revision:'R3'});
+ await apply('A',designer,{kind:'submit',id:'M1',comment:'三项工况全部补齐'});
+ p=await project();assert.equal(R.evaluate(p.state,p)[0].missing,0);assert(R.blockers(p.state,p).length);
+ await apply('A',reviewer,{kind:'approve',id:'M1',comment:'独立核对高温读数'});
+ p=await project();assert.equal(R.evaluate(p.state,p)[0].rows[2].value,28);assert.equal(R.tasks(p.state,p).length,0);
+ assert.deepEqual(R.blockers(p.state,{...p,requireProducts:true}),[]);
+ console.log('PASS simulated team 125 C replan, new run, no early release, independent review and clearance');
+ const grant=(await read(boss)).library.find(v=>v.id===version).grants[0].grant;
+ await write(boss,'share',{version,enable:false,grant});
+ assert.equal((await read(boss)).library.find(v=>v.id===version).usage.projects,1);
+ assert((await read(lead,'B',true)).history.every(h=>h.hidden));
+ await restart();assert.deepEqual((await project()).state.products,p.state.products);
+ const copy=path.join(root,'verified'),restore=path.join(root,'restore');
+ const first=await snap.snapshot(root,copy);await snap.verify(copy);
+ assert.deepEqual((await snap.snapshot(copy,restore,true)).counts,first.counts);
+ const db=new DatabaseSync(path.join(restore,'relay.sqlite'));
+ try{db.prepare('UPDATE management SET data=? WHERE pid=?').run(JSON.stringify({...p.state,products:[]}),'A')}finally{db.close()}
+ await assert.rejects(snap.audit(path.join(restore,'relay.sqlite')),/产品规格/);
+ console.log('PASS team product requirements, coverage vs limits, role separation, revisions, Skill follow-up and draft, visibility, grant revocation, restart, restore and integrity')
+}
+withModel(test).catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "id": "r02",
+  "command": "run",
+  "source": "RelayAmp",
+  "sourceLib": "Relay_6b3fbb9325b0",
+  "candidate": "CR_r02",
+  "candidateLib": "Relay_6b3fbb9325b0",
+  "checks": {
+    "sourceUnchanged": true,
+    "checkSave": true,
+    "reopened": true,
+    "netlistMatched": true,
+    "spectre": true
+  },
+  "params": {
+    "w": 12,
+    "ib": 12,
+    "cc": 3
+  },
+  "cases": [
+    {
+      "load_pf": 5,
+      "gain_db": 101.96746954155826,
+      "ugbw_mhz": 9.016229616391618,
+      "pm_deg": 79.7006829853154,
+      "overshoot_pct": 0,
+      "error_pct": 0.0012036471249698977,
+      "power_uw": 218.15986584755808,
+      "offset_mv": 0.0005898417692051794,
+      "pass": true
+    },
+    {
+      "load_pf": 8,
+      "gain_db": 101.96746924053213,
+      "ugbw_mhz": 8.931196382337845,
+      "pm_deg": 76.07708483043876,
+      "overshoot_pct": 0,
+      "error_pct": 0.0010154809028106726,
+      "power_uw": 218.15986584756547,
+      "offset_mv": 0.0005898417697602909,
+      "pass": true
+    },
+    {
+      "load_pf": 16,
+      "gain_db": 101.96746843752855,
+      "ugbw_mhz": 8.58133175283475,
+      "pm_deg": 67.49904310333937,
+      "overshoot_pct": 0.8616749213490316,
+      "error_pct": 0.0009983880306929649,
+      "power_uw": 218.15986584756473,
+      "offset_mv": 0.0005898417695382463,
+      "pass": true
+    }
+  ],
+  "passed": 3,
+  "sha256": {
+    "evidence.json": "ef6c0ea19f56c710efaff86e41e5303ef5ed10cad706a0e05a9d69c8a117810d",
+    "bridge.il": "54087e5354b557192f281f267a537c89b4a4217809b0bb9f3f32cc5b2fd2df3e",
+    "netlist": "d72d25a963390fbf8eff17f62ba42af8d356e04f423460a11f88c87d0339aec8",
+    "request.json": "6fea13d14cecb06ef228fc87115e68f6a973d165c91e586089c45a2d082020bb",
+    "source-after.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319",
+    "amp.il": "cddc8fc67bbdef8873cce60ff8da0c02ed25ac0a966608f5eec0eff03085892b",
+    "harness.spectre": "f4b3fd31506dc98e415859f1ca682f0e84b82f5f5dc9b1e6c39f8741bf17975a",
+    "candidate.tsv": "550fb9860060bdfa60f802020bd62b09e181900f3e655da11c9a867f38d5be9f",
+    "spectre.log": "320d1e308ac61e37585ee0bd2522b18ccd6c5fabd317d8480a1650b6bf064e96",
+    "metrics.json": "c352c8ee8f99733de159f8acad2604f89b15b20f817f8079c95f5dcbadbce1da",
+    "ac.csv": "732dc4294bc426002694941655d8491d4a3c71eed0a6845291e8c2746d0d6b7d",
+    "waveforms.csv": "561853d92c34684aaedb11d075799a44971e3740f341d8a9dca4820271f46eb0",
+    "virtuoso.log": "6a7c81c3fb22fafed14c0116e89c260cd2c7a0d76dcfdb3373633984eea0541a",
+    "source.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319"
+  },
+  "finishedAt": "2026-12-15T16:32:06.597295+00:00"
+}

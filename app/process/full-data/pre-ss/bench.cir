@@ -1,0 +1,361 @@
+ChipRelay SKY130A fixed core
+.lib "/usr/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" ss
+.subckt RELAY8 VP VM OUT VDD VSS BIAS VX
+XM1_1 VD VM TAIL VSS sky130_fd_pr__nfet_01v8 w=8 l=1
+XM2_1 VX VP TAIL VSS sky130_fd_pr__nfet_01v8 w=8 l=1
+XM3_1 VD VD VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM4_1 VX VD VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM5_1 TAIL BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM6_1 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_2 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_3 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_4 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_5 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_6 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_7 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_8 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_9 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_10 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_11 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_12 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_13 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_14 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_15 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_16 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM7_1 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_2 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_3 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_4 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_5 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_6 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_7 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_8 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM8_1 BIAS BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+.ends RELAY8
+Vdd rail 0 1.62
+Vin vp 0 dc 0.9 ac 1 pwl(0 0.9 10n 0.9 11n 1.0 310n 1.0)
+Iref rail bias 14u
+Rzero vx cnode 5300
+Cc cnode out 2.0p
+Xdut vp vm out rail 0 bias vx RELAY8
+CL out 0 5p
+Ebuf sense 0 out 0 1
+Rfb sense vm 1meg
+Cfb vm 0 10k
+.temp -40
+.option num_threads=1 reltol=1e-5 vntol=1e-9 abstol=1e-14
+.control
+set num_threads=1
+set numdgt=12
+set wr_singlescale
+save v(out) v(vm) v(vp) i(Vdd)
+echo RELAY_POINT_0
+set temp = -40
+alter vdd = 1.62
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt0/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt0/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt0/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt0/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt0/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt0/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_0
+echo RELAY_POINT_1
+set temp = 27
+alter vdd = 1.62
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt1/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt1/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt1/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt1/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt1/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt1/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_1
+echo RELAY_POINT_2
+set temp = 85
+alter vdd = 1.62
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt2/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt2/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt2/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt2/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt2/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt2/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_2
+echo RELAY_POINT_3
+set temp = -40
+alter vdd = 1.8
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt3/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt3/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt3/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt3/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt3/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt3/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_3
+echo RELAY_POINT_4
+set temp = 27
+alter vdd = 1.8
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt4/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt4/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt4/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt4/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt4/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt4/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_4
+echo RELAY_POINT_5
+set temp = 85
+alter vdd = 1.8
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt5/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt5/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt5/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt5/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt5/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt5/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_5
+echo RELAY_POINT_6
+set temp = -40
+alter vdd = 1.95
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt6/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt6/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt6/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt6/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt6/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt6/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_6
+echo RELAY_POINT_7
+set temp = 27
+alter vdd = 1.95
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt7/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt7/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt7/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt7/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt7/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt7/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_7
+echo RELAY_POINT_8
+set temp = 85
+alter vdd = 1.95
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt8/a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt8/t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt8/a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt8/t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata vt8/a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata vt8/t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_END_8
+echo RELAY_COMPLETE
+quit
+.endc
+.end

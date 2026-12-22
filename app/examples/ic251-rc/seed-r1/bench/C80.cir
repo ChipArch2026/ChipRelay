@@ -1,0 +1,11 @@
+ChipRelay RC front end - test data only
+.param scale=0.8
+Vstep in 0 PULSE(0 1 1n 1p 1p 25n 55n)
+.include design/filter.inc
+.include design/receiver.inc
+.include design/reference.inc
+.tran 2p 20n
+.meas tran td1 TRIG v(in) VAL=0.5 RISE=1 TARG v(filt) VAL=0.5 RISE=1
+.meas tran td2 TRIG v(in) VAL=0.5 RISE=1 TARG v(recv) VAL=0.5 RISE=1
+.meas tran td3 TRIG v(in) VAL=0.5 RISE=1 TARG v(ref) VAL=0.5 RISE=1
+.end

@@ -1,0 +1,59 @@
+
+Circuit 1 cell sky130_fd_pr__pfet_01v8 and Circuit 2 cell sky130_fd_pr__pfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__pfet_01v8         |Circuit 2: sky130_fd_pr__pfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__pfet_01v8 and sky130_fd_pr__pfet_01v8 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8         |Circuit 2: sky130_fd_pr__nfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+
+Class RELAY8 (0):  Merged 22 parallel devices.
+Class RELAY8 (1):  Merged 22 parallel devices.
+Subcircuit summary:
+Circuit 1: RELAY8                          |Circuit 2: RELAY8                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (18->3)            |sky130_fd_pr__pfet_01v8 (18->3)            
+sky130_fd_pr__nfet_01v8 (12->5)            |sky130_fd_pr__nfet_01v8 (12->5)            
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: RELAY8                          |Circuit 2: RELAY8                          
+-------------------------------------------|-------------------------------------------
+BIAS                                       |BIAS                                       
+VSS                                        |VSS                                        
+VM                                         |VM                                         
+VP                                         |VP                                         
+VDD                                        |VDD                                        
+VX                                         |VX                                         
+OUT                                        |OUT                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes RELAY8 and RELAY8 are equivalent.
+
+Final result: Circuits match uniquely.
+.

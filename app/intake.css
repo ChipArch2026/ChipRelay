@@ -1,0 +1,36 @@
+.ev-page{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.ev-header,.ev-actions,.ev-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ev-header{background:#113f37;color:#fff;padding:20px 22px;justify-content:space-between;border-radius:12px;margin-bottom:14px}
+.ev-header b{font-size:20px;font-weight:650}.ev-header small{color:#c3e2da;margin-top:7px}
+.ev-header button{background:#1a5348;color:white;border-color:#528174}
+.ev-header button.prime,.ev-header button.ev-chosen{background:#a7edd2;color:#113f37;border-color:#a7edd2}
+.ev-actions button,.ev-foot button{margin:0}.ev-actions b{margin-right:6px}
+.ev-actions button.ev-chosen{box-shadow:inset 0 0 0 1px #268366;font-weight:650}
+.ev-page section .ev-chosen,.ev-lab .ev-chosen{background:#def4eb;color:#075742}
+.ev-pad,.ev-lab,.ev-comparison{padding:16px 20px}
+.ev-lab,.ev-comparison{border:1px solid #d7e6e1;border-radius:11px;background:#fff;margin-bottom:15px}
+.ev-lab p,.ev-comparison p{margin:9px 0 0;color:#4b665e;line-height:1.65;font-size:14px}
+.ev-lab small,.ev-comparison small{margin-top:9px}
+.ev-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #d8e5e1;border-radius:12px;background:white;margin-bottom:17px;overflow:hidden}
+.ev-count{padding:15px 21px;border-right:1px solid #deebe7;color:#41655b;font-size:14px}
+.ev-count:last-child{border:0}.ev-count strong{display:block;font:600 30px/1.4 Arial;color:#0c6851}
+.ev-count em{font:500 17px/1.2 Arial;color:#64857b}.ev-bad strong,.ev-page .ev-red{color:#a23f12}.ev-bad{background:#fff9ee}
+.ev-page td{font-variant-numeric:tabular-nums}.ev-page .ev-bar{width:108px;max-width:100%;height:4px;background:#e0efe9;border-radius:4px;margin-top:7px;overflow:hidden}
+.ev-bar i{display:block;height:100%;background:#3a9d7c}.ev-bar i.warn{background:#c85826}
+.ev-strip{background:#f2f8f6;color:#3c6358;padding:12px 20px;font-size:13px}
+.ev-source{display:grid;align-items:center;grid-template-columns:minmax(100px,1fr) minmax(0,5fr) minmax(115px,1fr);padding:14px 20px;gap:15px;border-bottom:1px solid #e6efeb}
+.ev-source code,.ev-files code,.ev-raw{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font:13px/1.7 Consolas,monospace;color:#225449}
+.ev-source code{background:#f5f8f7;padding:9px 12px;border-radius:7px}.ev-foot{padding:10px 20px;color:#5b786e;font-size:13px}
+.ev-files{padding:12px 20px;border-top:1px solid #dcebe5}.ev-files summary{color:#145d49;font-weight:600;font-size:14px}
+.ev-page .ev-files table{table-layout:fixed;width:100%;min-width:0}.ev-files code{word-break:break-all}.ev-files td{white-space:normal}
+.ev-raw{background:#f1f7f4;padding:14px}.ev-page .cap .ev-actions{display:flex}
+@media(max-width:950px){.ev-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ev-count{border-bottom:1px solid #dfebe7}.ev-source{grid-template-columns:1fr 1fr;gap:7px}.ev-source code{grid-column:1/-1;grid-row:2}.ev-source div:last-child{text-align:right}.ev-count{padding:12px 15px}}
+@media(max-width:640px){.ev-header,.ev-pad,.ev-lab,.ev-comparison,.ev-source,.ev-strip,.ev-foot,.ev-files{padding:13px}.ev-actions{gap:6px}.ev-header b{font-size:17px}.ev-actions button{font-size:13px;padding:7px 9px}.ev-lab .ev-actions b{width:100%}.ev-count strong{font-size:25px}.ev-count small{font-size:12px}.ev-count{padding:12px}.ev-page .cap{display:flex;flex-wrap:wrap;gap:10px}.ev-page table{min-width:530px}.ev-page .ev-files table{min-width:435px}.ev-page .ev-files{overflow:auto}.ev-page .ev-files .scroll{overflow:auto}}
+@media(max-width:640px){
+ .ev-page .ev-worst table,.ev-page .ev-worst tbody{display:block;width:100%;min-width:0}
+ .ev-worst thead{display:none}.ev-worst tr{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:11px 14px 13px;gap:4px 12px;border-bottom:1px solid #deebe7}
+ .ev-worst tr:last-child{border:0}.ev-worst tr td{border:0;white-space:normal!important;padding:2px 0}
+ .ev-worst td:first-child{grid-column:1/-1;font-weight:650}.ev-worst td:first-child small{display:inline;margin-left:8px;font-weight:400}
+ .ev-worst td:nth-child(2)::before{content:'工况　'}.ev-worst td:nth-child(3)::before{content:'读数　'}.ev-worst td:nth-child(4)::before{content:'判据　'}.ev-worst td:nth-child(5)::before{content:'裕量　'}.ev-worst td::before{font-size:12px;color:#577269}
+ .ev-worst .ev-bar{display:none}
+}

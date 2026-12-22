@@ -1,0 +1,14 @@
+
+// Library name: Relay_6b3fbb9325b0
+// Cell name: CR_r02
+// View name: schematic
+M7 (out bias vss vss) Tn w=80u l=1u
+M2 (vx vp tail vss) Tn w=12u l=1u
+M1 (vd vm tail vss) Tn w=12u l=1u
+M5 (tail bias vss vss) Tn w=10u l=1u
+M8 (bias bias vss vss) Tn w=10u l=1u
+M6 (out vx vdd vdd) Tp w=320u l=1u
+M4 (vx vd vdd vdd) Tp w=20u l=1u
+M3 (vd vd vdd vdd) Tp w=20u l=1u
+CC (vx out) capacitor c=3p
+Iref (vdd bias) isource dc=12u type=dc

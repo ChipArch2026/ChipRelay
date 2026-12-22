@@ -1,0 +1,193 @@
+{
+  "format": "chiprelay-1",
+  "events": [
+    {
+      "a": {
+        "kind": "create",
+        "pid": "IC251_RC",
+        "name": "IC251 · RC 前端试点",
+        "goal": "验证上游改版影响和测量证据。本档案来源为本地 ngspice，不代表 SOS 已签入或已获人工批准。"
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.282Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "plan",
+        "plan": {
+          "name": "输入滤波",
+          "owner": "试点工程师",
+          "basis": "输入 R = 1.0 kΩ，C = 2 pF。50% 输入至 50% 输出，负载系数 0.8、1、1.2。",
+          "cases": [
+            "C80",
+            "C100",
+            "C120"
+          ],
+          "deps": [],
+          "metrics": [
+            {
+              "key": "t50",
+              "op": "<=",
+              "unit": "ns",
+              "limit": 3
+            }
+          ]
+        }
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.319Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "plan",
+        "plan": {
+          "name": "接收端响应",
+          "owner": "试点工程师",
+          "basis": "单位增益隔离后接 1 kΩ / 1 pF。50% 输入至 50% 输出，负载系数 0.8、1、1.2。",
+          "cases": [
+            "C80",
+            "C100",
+            "C120"
+          ],
+          "deps": [
+            "M1"
+          ],
+          "metrics": [
+            {
+              "key": "t50",
+              "op": "<=",
+              "unit": "ns",
+              "limit": 4.5
+            }
+          ]
+        }
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.320Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "plan",
+        "plan": {
+          "name": "独立参考通道",
+          "owner": "试点工程师",
+          "basis": "独立 1 kΩ / 1 pF。50% 输入至 50% 输出，负载系数 0.8、1、1.2。",
+          "cases": [
+            "C80",
+            "C100",
+            "C120"
+          ],
+          "deps": [],
+          "metrics": [
+            {
+              "key": "t50",
+              "op": "<=",
+              "unit": "ns",
+              "limit": 1
+            }
+          ]
+        }
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.320Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "run",
+        "id": "M1",
+        "binding": "IC251_RC.M1.v1",
+        "csv": "绑定版本,工况,指标,单位,实测,执行状态,来源\nIC251_RC.M1.v1,C80,t50,ns,1.10903,OK,ngspice/C80.log#6d8023d2f39c72848b6d9cd4efc1d46bfd6eae07243df873ce037b2973144fd2\nIC251_RC.M1.v1,C100,t50,ns,1.386289,OK,ngspice/C100.log#48f70b9aed986f3ffaf66b8138e9ddf85e0e23a0bec435a14ca31c18ce84698b\nIC251_RC.M1.v1,C120,t50,ns,1.663548,OK,ngspice/C120.log#65bfd78eaa63d5783d278795fd1e155ed7c27883225dd911ea8c2aacdc23ef3b",
+        "file": "R1-M1.csv",
+        "revision": "ngspice · R1 · 59a460505cca8c4e021ec50a"
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.327Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "run",
+        "id": "M2",
+        "binding": "IC251_RC.M2.v1.M1v1r1",
+        "csv": "绑定版本,工况,指标,单位,实测,执行状态,来源\nIC251_RC.M2.v1.M1v1r1,C80,t50,ns,1.964711,OK,ngspice/C80.log#6d8023d2f39c72848b6d9cd4efc1d46bfd6eae07243df873ce037b2973144fd2\nIC251_RC.M2.v1.M1v1r1,C100,t50,ns,2.45589,OK,ngspice/C100.log#48f70b9aed986f3ffaf66b8138e9ddf85e0e23a0bec435a14ca31c18ce84698b\nIC251_RC.M2.v1.M1v1r1,C120,t50,ns,2.947068,OK,ngspice/C120.log#65bfd78eaa63d5783d278795fd1e155ed7c27883225dd911ea8c2aacdc23ef3b",
+        "file": "R1-M2.csv",
+        "revision": "ngspice · R1 · 59a460505cca8c4e021ec50a"
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.338Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "run",
+        "id": "M3",
+        "binding": "IC251_RC.M3.v1",
+        "csv": "绑定版本,工况,指标,单位,实测,执行状态,来源\nIC251_RC.M3.v1,C80,t50,ns,0.554513,OK,ngspice/C80.log#6d8023d2f39c72848b6d9cd4efc1d46bfd6eae07243df873ce037b2973144fd2\nIC251_RC.M3.v1,C100,t50,ns,0.6931422,OK,ngspice/C100.log#48f70b9aed986f3ffaf66b8138e9ddf85e0e23a0bec435a14ca31c18ce84698b\nIC251_RC.M3.v1,C120,t50,ns,0.8317719,OK,ngspice/C120.log#65bfd78eaa63d5783d278795fd1e155ed7c27883225dd911ea8c2aacdc23ef3b",
+        "file": "R1-M3.csv",
+        "revision": "ngspice · R1 · 59a460505cca8c4e021ec50a"
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.340Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "plan",
+        "plan": {
+          "name": "输入滤波",
+          "owner": "试点工程师",
+          "basis": "输入 R = 1.5 kΩ，C = 2 pF。50% 输入至 50% 输出，负载系数 0.8、1、1.2。",
+          "cases": [
+            "C80",
+            "C100",
+            "C120"
+          ],
+          "deps": [],
+          "metrics": [
+            {
+              "key": "t50",
+              "op": "<=",
+              "unit": "ns",
+              "limit": 3
+            }
+          ]
+        },
+        "id": "M1",
+        "reason": "输入滤波电阻由 1.0 kΩ 调整为 1.5 kΩ，其他输入保持一致"
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.350Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "run",
+        "id": "M1",
+        "binding": "IC251_RC.M1.v2",
+        "csv": "绑定版本,工况,指标,单位,实测,执行状态,来源\nIC251_RC.M1.v2,C80,t50,ns,1.663548,OK,ngspice/C80.log#dea94eb7029ffa5ab5c15334b76d1faa9f364d72e3509464fcacd56d418a91b2\nIC251_RC.M1.v2,C100,t50,ns,2.079437,OK,ngspice/C100.log#c391a3dc06ce2bbc17c539e23f66546584c5a15c6c4c7d7101ae760d2cd13f77\nIC251_RC.M1.v2,C120,t50,ns,2.495325,OK,ngspice/C120.log#6240ae6ea321145a785e299819adf0ce69eca9355875e9e155713e25462c0dc4",
+        "file": "R2-M1.csv",
+        "revision": "ngspice · R2 · 20ee03bfd0de796a1e5e0bc0"
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.351Z",
+      "admin": true
+    },
+    {
+      "a": {
+        "kind": "run",
+        "id": "M2",
+        "binding": "IC251_RC.M2.v1.M1v2r2",
+        "csv": "绑定版本,工况,指标,单位,实测,执行状态,来源\nIC251_RC.M2.v1.M1v2r2,C80,t50,ns,2.53818,OK,ngspice/C80.log#dea94eb7029ffa5ab5c15334b76d1faa9f364d72e3509464fcacd56d418a91b2\nIC251_RC.M2.v1.M1v2r2,C100,t50,ns,3.172726,OK,ngspice/C100.log#c391a3dc06ce2bbc17c539e23f66546584c5a15c6c4c7d7101ae760d2cd13f77\nIC251_RC.M2.v1.M1v2r2,C120,t50,ns,3.807272,OK,ngspice/C120.log#6240ae6ea321145a785e299819adf0ce69eca9355875e9e155713e25462c0dc4",
+        "file": "R2-M2.csv",
+        "revision": "ngspice · R2 · 20ee03bfd0de796a1e5e0bc0"
+      },
+      "user": "试点工程师",
+      "time": "2026-12-20T10:26:03.353Z",
+      "admin": true
+    }
+  ]
+}

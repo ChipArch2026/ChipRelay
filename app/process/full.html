@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>ChipRelay · 全工况前后仿</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#19332f;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1170px;margin:auto;padding:28px 20px}nav,section,.card{border-radius:14px;padding:18px 22px;background:white;border:1px solid #d9e4e1}nav,section{margin-bottom:15px}nav,.flex{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav strong{color:#09694f;margin-right:auto}a{color:#01664e;text-decoration:none}h1{font-size:clamp(23px,4vw,32px);margin:20px 0 0}h2{font-size:18px;margin:0 0 12px}p{margin:6px 0 16px;color:#526962}small{color:#5d726d}#totals{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 14px}.card b{display:block;font-size:27px;margin:4px 0}.card strong{color:#357768}button,select{padding:8px 10px;border:1px solid #c8d7d4;border-radius:7px;background:white;color:#174f45;font:inherit;cursor:pointer}button:hover{background:#e8f6f0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #e8efed}th:first-child,td:first-child{text-align:left}th{color:#53726a;background:#f3f8f6}.bad{color:#a33714;background:#fff2e9;font-weight:600}.good{color:#03694f}#matrix td button{width:100%;font-weight:600}#matrix td{width:10%}#match{margin:14px 0 4px}#scope{font-size:13px;overflow-wrap:anywhere}.detail{max-height:470px}.detail th{position:sticky;top:0}.warn{color:#a33e1c}.legend{margin:10px 0}.flex label{display:flex;gap:6px;align-items:center}@media(max-width:650px){main{padding:12px}section,.card,nav{padding:13px}#totals{grid-template-columns:1fr}select{max-width:170px}th,td{padding:7px}nav{font-size:13px}}@media print{nav,button,select{display:none}.scroll{overflow:visible;max-height:none}body{font-size:10px}table{font-size:9px}}</style>
+<main><nav><strong>ChipRelay　/　工艺验证</strong><a href="examples/full/checks.csv">下载 1,890 项判据</a><a href="examples/full/review.json">查看复算记录</a></nav>
+<h1>RELAY8 全工况前后仿</h1><p>SKY130A　·　14 µA 偏置　·　2 pF 补偿　·　5.3 kΩ 调零电阻　·　ngspice 46</p>
+<div id="totals"></div>
+<section><h2>最差值与失败分布</h2><div id="verdict"></div><p>每项单独取最差值。点读数可定位对应工况。硬门限要求功耗 ≤ 400 µW，优化另要求 ≤ 250 µW。</p><div id="worst" class="scroll"></div></section>
+<section><h2>各工艺角的负载通过数</h2><div class="flex">
+<select id="stage" aria-label="仿真阶段"><option value="post">RC 后仿</option><option value="pre">前仿</option></select>
+<select id="metric" aria-label="检查指标"><option value="all">全部硬门限</option></select><button id="reset">清除定位</button></div>
+<p class="legend">每格有 5、8、16 pF 三个负载。点击格子查看这三档的全部指标。</p><div id="matrix" class="scroll"></div></section>
+<section id="point"><h2>工况明细</h2><div class="flex"><label>负载<select id="load"><option value="">全部</option><option>5</option><option>8</option><option>16</option></select>pF</label><label><input type="checkbox" id="failed">只看未通过</label></div><div id="match"></div><div id="detail" class="scroll detail"></div></section>
+<p id="scope">覆盖 TT、FF、SS、FS、SF，1.62、1.80、1.95 V，−40、27、85 °C。每个阶段 135 个工况，分别执行交流与瞬态分析。模型为开放工艺库，后仿包含核心 RC。外部偏置与补偿元件不含版图寄生。未覆盖统计良率、老化和代工厂签核。原始波形与日志见包内 process/full-data 目录。</p></main>
+<script>
+const data=__FULL_REPORT__,q=id=>document.getElementById(id),limits=data.recipe.limits,keys=Object.keys(limits);
+const names=['增益 dB','交越 MHz','相位裕度 °','过冲 %','窗口误差 %','功耗 µW','初偏 mV'],sides={pre:'前仿',post:'RC 后仿'},corners=['tt','ff','ss','fs','sf'],axes=[1620,1800,1950].flatMap(v=>[-40,27,85].map(t=>[v,t]));
+const fmt=v=>+v.toPrecision(6),label=r=>r.corner.toUpperCase()+' · '+r.mv/1000+' V · '+r.temp+' °C',same=(x,y)=>x.corner===y.corner&&x.mv===y.mv&&x.temp===y.temp;
+const pass=(r,k)=>k==='all'?keys.every(a=>pass(r,a)):limits[k][0]==='>='?r[k]>=limits[k][1]:r[k]<=limits[k][1];
+const table=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+q('totals').innerHTML=Object.entries(data.totals).map(([k,t])=>'<div class="card"><strong>'+sides[k]+'　硬门限通过</strong><b>'+t.hard+' / '+t.total+'</b><small>同时满足功耗优化目标　'+t.targets+' / '+t.total+'</small></div>').join('');
+q('verdict').innerHTML=data.eligible?'全部满足':'<strong class="warn">该方案未通过联合验收</strong>';
+let pick=null;
+q('worst').innerHTML=table(['指标','硬门限','前仿最差','未通过工况','后仿最差','未通过工况'],keys.map((k,i)=>{
+ q('metric').add(new Option(names[i],k));return [names[i],limits[k].join(' '),...Object.entries(data.totals).flatMap(([s,t])=>['<button class="'+(t.failed[k]?'bad':'good')+'" data-worst="'+s+'_'+i+'">'+fmt(t.worst[k][k])+'</button>',t.failed[k]])]
+}));
+function draw(){
+ const st=q('stage').value,key=q('metric').value,all=data.rows.filter(r=>r.side===st);
+ q('matrix').innerHTML=table(['V / °C',...axes.map(([v,t])=>v/1000+' / '+t)],corners.map(c=>[c.toUpperCase(),...axes.map(([v,t],i)=>{
+ const rows=all.filter(r=>r.corner===c&&r.mv===v&&r.temp===t),n=rows.filter(r=>pass(r,key)).length;
+ return '<button class="'+(n===3?'good':'bad')+'" data-point="'+c+'_'+i+'">'+n+'/3</button>'
+ })]));
+ const show=all.filter(r=>(!pick||same(r,pick))&&(!q('load').value||r.load==q('load').value)&&(!q('failed').checked||!pass(r,key)));
+ q('match').textContent=sides[st]+'　'+(pick?label(pick):'全部工况')+'　'+show.length+' 条';
+ q('detail').innerHTML=table(['工况','负载 pF',...names],show.map(r=>[label(r),r.load,...keys.map(k=>'<span class="'+(pass(r,k)?'':'bad')+'">'+fmt(r[k])+'</span>')]));
+ q('detail').scrollTop=0
+}
+document.addEventListener('click',e=>{
+ const {point,worst}=e.target.dataset;
+ if(worst){const [side,i]=worst.split('_');pick=data.totals[side].worst[keys[i]];q('stage').value=side;q('metric').value=keys[i];q('load').value=pick.load}
+ else if(point){const [corner,i]=point.split('_');pick={corner,mv:axes[i][0],temp:axes[i][1]};q('load').value=''}
+ else if(e.target.id==='reset'){pick=null;q('load').value='';q('metric').value='all'}
+ else return;
+ q('failed').checked=false;draw();if(pick)q('point').scrollIntoView()
+});
+for(const id of ['metric','stage','load','failed'])q(id).onchange=draw;
+draw()
+</script></html>

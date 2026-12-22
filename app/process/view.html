@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>工艺与版图验证 · ChipRelay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>/*STYLE*/</style></head><body>
+<header><nav><b><i></i>ChipRelay</b>工艺与版图验证<span>SKY130A　/　RELAY8</span></nav></header>
+<main><div class="bar"><div><h1>八管放大器的前后仿对照</h1><p>从真实版图提取寄生，逐项检查带宽、稳定性与建立精度。</p></div>
+<div class="tools"><button id="open">导入记录</button><input type="file" id="file" hidden multiple accept=".json"><button id="csv">导出 CSV</button><button id="print">打印</button></div></div>
+<div id="error" role="alert"></div>
+<div class="split">
+<section id="layout"><div class="bar"><h2>核心版图</h2><button id="download">下载 GDS</button></div>
+<div class="board"><canvas id="gds" width="940" height="1190" aria-label="RELAY8 的 GDSII 版图"></canvas>
+<div><button id="minus" aria-label="缩小">−</button><button id="reset">全图</button><button id="plus" aria-label="放大">＋</button></div></div>
+<div id="layers"></div><div id="physical"></div>
+<p>偏置电流源和补偿元件接在测试台上。版图只包含放大器核心。Magic 简化 RC 提取用于工程对照，尚未做代工厂签核。</p>
+</section>
+<div class="right">
+<section><div class="bar"><h2>验证记录</h2><span id="origin"></span></div>
+<div id="tabs" class="tools"></div><div id="facts"></div>
+<div id="counts"></div><p id="budget"></p><div class="bar"><h3>选择工况</h3><label><input type="checkbox" id="failed"> 只看未通过</label></div>
+<div id="matrix"></div><p id="hint"></p>
+<div class="bar"><h3>最差工况</h3><select id="worst" aria-label="选择最差指标"></select></div><div id="jump" class="tools"></div></section>
+<section><div class="bar"><h2 id="name">指标明细</h2><span id="status"></span></div>
+<div class="scroll"><table id="metrics"></table></div><div id="stats"></div>
+<div id="plot"></div>
+<p>初始偏差取 5 ns 时的输出与 0.9 V 之差的绝对值。窗口误差取 200–300 ns 内输出相对 1 V 的最大绝对偏差，按 100 mV 阶跃归一化，包含静态误差。</p></section></div>
+</div>
+<section id="compare"><h2>各方案的最差读数</h2><p>以下仅对照随包实测的五角、三负载记录。各列独立取最差值，点击读数直接查看对应工况。全部满足七项硬门限才计为通过。静态功耗的硬门限为 400 µW，另列的 250 µW 是教学优化目标。</p><div class="scroll"><table id="compareBody"></table></div></section>
+<details id="generate"><summary>生成前后仿命令</summary>
+<p>使用随包 RELAY8 核心。生成命令后，在完整解压目录中运行。需要 Python 3.9 以上、ngspice 和 SKY130A。执行前请确认项目的合法电压与温度范围。</p>
+<div id="settings" class="tools"><label>环境<select id="system"><option value="linux">Linux</option><option value="wsl">Windows + WSL</option></select></label>
+<label id="distroLabel" hidden>发行版<input id="distro" placeholder="发行版名称" maxlength="64"></label>
+<label>范围<select id="mode"><option value="smoke">TT · 3 负载</option><option value="ss">SS · 3 负载</option><option value="corners">五角 · 15 工况</option><option value="full">全矩阵 · 135 工况</option><option value="mm">局部失配 · 16 pF</option></select></label>
+<label>Ib / µA<select id="ib"></select></label><label>Cc / pF<select id="cc"></select></label><label>Rz / Ω<input id="rz" type="number" min="0" max="20000" value="5600"></label>
+<label id="nLabel" hidden>样本数<input id="n" type="number" min="2" max="1000" value="32"></label></div>
+<p id="estimate"></p><pre id="command"></pre><button id="copy">复制命令</button> <span id="copied" role="status"></span></details>
+<details><summary>如何核对数据</summary>
+<p>完整解压后运行 <code>python -B process/check.py</code>，从原始交流和瞬态波形复算所有内置实验。要执行新的工艺仿真，在有本地 SKY130A 和 ngspice 的环境按使用指南运行 <code>process/sky.py</code>。</p>
+<p>支持导入一个 result.json 或 summary.json，或同时选择同一实验的前后仿文件。页面核对网表、工况和摘要，并按固定门限判定。外部摘要不能证明数据来源，正式评审请另行核对原始文件。</p><div id="hashes"></div></details></main>
+<script>/*DATA*/
+/*CODE*/</script></body></html>

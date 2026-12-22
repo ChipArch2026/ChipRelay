@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "id": "r03",
+  "command": "run",
+  "source": "RelayAmp",
+  "sourceLib": "Relay_6b3fbb9325b0",
+  "candidate": "CR_r03",
+  "candidateLib": "Relay_6b3fbb9325b0",
+  "checks": {
+    "sourceUnchanged": true,
+    "checkSave": true,
+    "reopened": true,
+    "netlistMatched": true,
+    "spectre": true
+  },
+  "params": {
+    "w": 8,
+    "ib": 12,
+    "cc": 2
+  },
+  "cases": [
+    {
+      "load_pf": 5,
+      "gain_db": 100.21485906645904,
+      "ugbw_mhz": 10.978926353795016,
+      "pm_deg": 79.01585979048191,
+      "overshoot_pct": 0,
+      "error_pct": 0.0012954944806908841,
+      "power_uw": 218.14675656335928,
+      "offset_mv": 0.0007986274842552987,
+      "pass": true
+    },
+    {
+      "load_pf": 8,
+      "gain_db": 100.21485886517014,
+      "ugbw_mhz": 10.82890639319938,
+      "pm_deg": 74.69069632468201,
+      "overshoot_pct": 0,
+      "error_pct": 0.0012899153983836342,
+      "power_uw": 218.14675656336306,
+      "offset_mv": 0.0007986274853655217,
+      "pass": true
+    },
+    {
+      "load_pf": 16,
+      "gain_db": 100.21485832813242,
+      "ugbw_mhz": 10.2506257819619,
+      "pm_deg": 64.8721392429984,
+      "overshoot_pct": 2.1152504852619547,
+      "error_pct": 0.0013790080573006236,
+      "power_uw": 218.14675656335172,
+      "offset_mv": 0.0007986274828120088,
+      "pass": true
+    }
+  ],
+  "passed": 3,
+  "sha256": {
+    "evidence.json": "49f95de543e4801d66f9c21913327a73eb3a8cc9550124c4949fc0b183fe7d0e",
+    "bridge.il": "54087e5354b557192f281f267a537c89b4a4217809b0bb9f3f32cc5b2fd2df3e",
+    "netlist": "9b2f484e7358c19bdb1b841763e3f3726604745a650c7745d8757d05e8c28fa9",
+    "request.json": "5ca4fb9a6c6b2f3fcab240d29db0c80c5c60b4d134fd5894239f4d717045beb7",
+    "source-after.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319",
+    "amp.il": "cddc8fc67bbdef8873cce60ff8da0c02ed25ac0a966608f5eec0eff03085892b",
+    "harness.spectre": "f113319e62edb30b10aff55c5343099527ac54f9aa9ab82698480f6bcc9d5171",
+    "candidate.tsv": "c8182368f24713cbf6e6f28f578398eaa6cb66bb6a2edcda0bbd60628483f8de",
+    "spectre.log": "c2ca1e65be3efb3cdae592cf872fd7a3320509d82ae4d0cf47d178ed3cd34584",
+    "metrics.json": "3c3cc244179db1fcb1aa4f57cf15f68b60303714d00d092c3ddd58126efbcf21",
+    "ac.csv": "61ccdbb66a48cdf2e9be74128c105720da2c503ff461eb3c789894938a9bfd70",
+    "waveforms.csv": "e60e184f03413de01fcf67ce11fa770487420455d104eb4ff1b76afabf3187ef",
+    "virtuoso.log": "039bdfeeafb44cb0d6091315da160a734d89125674c71979387d6778506d79ed",
+    "source.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319"
+  },
+  "finishedAt": "2026-12-15T16:33:19.291945+00:00"
+}

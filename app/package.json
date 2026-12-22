@@ -1,0 +1,35 @@
+{
+  "name": "chiprelay",
+  "version": "1.2.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test:skills": "node qa/skills.cjs && node qa/skills-ui.cjs",
+    "test:workbench": "node qa/workbench-ui.cjs",
+    "test:review": "node qa/tech-review.cjs",
+    "test:interface": "node qa/interface.cjs",
+    "test:chip-budget": "node qa/chip-budget.cjs",
+    "test:sos": "node qa/sos-transport.cjs && node qa/sos.cjs",
+    "test:portfolio": "node qa/portfolio.cjs",
+    "test:circuit": "node qa/circuit.cjs",
+    "test:intake": "node qa/intake.cjs",
+    "test:knowledge": "node qa/knowledge.cjs",
+    "test:silicon": "node qa/silicon.cjs",
+    "test:shift": "node qa/scale.cjs --profile shift --seconds 28800 --interval 15",
+    "test:oversight": "node qa/oversight.cjs",
+    "test:scale": "node qa/scale.cjs --seconds 480",
+    "test:receipts": "node qa/receipts.cjs",
+    "test:product": "node qa/product.cjs && node qa/product-ui.cjs",
+    "test": "node qa/product.cjs && node qa/skills.cjs && node qa/oversight.cjs && node qa/receipts.cjs && node qa/silicon.cjs && node qa/knowledge.cjs && node qa/intake.cjs && node qa/tech-review.cjs && node qa/interface.cjs && node qa/chip-budget.cjs && node qa/reuse.cjs && node qa/circuit.cjs && node qa/portfolio.cjs && node qa/rules.cjs && node qa/team.cjs && node qa/orders.cjs && node qa/memory.cjs && node qa/access.cjs && node qa/decision.cjs && node qa/batch.cjs && node qa/budget.cjs && node qa/native.cjs && node qa/vt.cjs && node qa/closure.cjs && node qa/study.cjs && node qa/hub.cjs",
+    "start:cluster": "node cluster.cjs",
+    "test:enterprise": "node qa/enterprise.cjs --cluster",
+    "test:reuse": "node qa/reuse.cjs",
+    "test:site": "node qa/site-evidence.cjs",
+    "site:check": "node operations/site-evidence.cjs",
+    "test:integration": "node qa/engineering.cjs && node qa/engineering-ui.cjs"
+  }
+}

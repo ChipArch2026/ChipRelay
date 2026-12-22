@@ -1,0 +1,525 @@
+{
+  "format": "chiprelay-native/1",
+  "run": "RelayAmp-03",
+  "workspace": "native/sample",
+  "source": null,
+  "created": "2026-12-15T16:29:16.450Z",
+  "config": {
+    "start": {
+      "w": 16,
+      "ib": 24,
+      "cc": 2
+    },
+    "power": 250,
+    "speed": 5,
+    "rounds": 6,
+    "minimum": 3,
+    "mode": "model"
+  },
+  "domain": {
+    "w": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "ib": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "cc": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "limits": {
+    "gain_db": [
+      ">=",
+      50
+    ],
+    "ugbw_mhz": [
+      ">=",
+      5
+    ],
+    "pm_deg": [
+      ">=",
+      60
+    ],
+    "overshoot_pct": [
+      "<=",
+      6
+    ],
+    "error_pct": [
+      "<=",
+      0.1
+    ],
+    "power_uw": [
+      "<=",
+      400
+    ],
+    "offset_mv": [
+      "<=",
+      5
+    ]
+  },
+  "history": [
+    {
+      "id": "r01",
+      "params": {
+        "w": 16,
+        "ib": 24,
+        "cc": 2
+      },
+      "decision": {
+        "method": "baseline",
+        "params": {
+          "w": 16,
+          "ib": 24,
+          "cc": 2
+        }
+      },
+      "grade": {
+        "ok": false,
+        "passed": 16,
+        "total": 21,
+        "worst": {
+          "gain_db": 97.21226996913839,
+          "ugbw_mhz": 19.38627466291167,
+          "pm_deg": 57.46882492238268,
+          "overshoot_pct": 6.621942574289941,
+          "error_pct": 0.0020440273470478942,
+          "power_uw": 435.6066008511749,
+          "offset_mv": 0.0013474827352810692
+        },
+        "goals": [
+          "power_uw"
+        ],
+        "bad": [
+          {
+            "load": 16,
+            "key": "pm_deg",
+            "op": ">=",
+            "limit": 60,
+            "value": 57.46882492238268,
+            "margin": -2.53117507761732
+          },
+          {
+            "load": 16,
+            "key": "overshoot_pct",
+            "op": "<=",
+            "limit": 6,
+            "value": 6.621942574289941,
+            "margin": -0.6219425742899407
+          },
+          {
+            "load": 5,
+            "key": "power_uw",
+            "op": "<=",
+            "limit": 400,
+            "value": 435.6066008511691,
+            "margin": -35.606600851169105
+          },
+          {
+            "load": 8,
+            "key": "power_uw",
+            "op": "<=",
+            "limit": 400,
+            "value": 435.60660085116893,
+            "margin": -35.606600851168935
+          },
+          {
+            "load": 16,
+            "key": "power_uw",
+            "op": "<=",
+            "limit": 400,
+            "value": 435.6066008511749,
+            "margin": -35.6066008511749
+          }
+        ],
+        "loss": 1.1553192567970942
+      },
+      "result": {
+        "ok": true,
+        "id": "r01",
+        "command": "run",
+        "source": "RelayAmp",
+        "sourceLib": "Relay_6b3fbb9325b0",
+        "candidate": "CR_r01",
+        "candidateLib": "Relay_6b3fbb9325b0",
+        "checks": {
+          "sourceUnchanged": true,
+          "checkSave": true,
+          "reopened": true,
+          "netlistMatched": true,
+          "spectre": true
+        },
+        "params": {
+          "w": 16,
+          "ib": 24,
+          "cc": 2
+        },
+        "cases": [
+          {
+            "load_pf": 5,
+            "gain_db": 97.21227010031876,
+            "ugbw_mhz": 21.720382554407774,
+            "pm_deg": 74.69363776535494,
+            "overshoot_pct": 0,
+            "error_pct": 0.002043818516983542,
+            "power_uw": 435.6066008511691,
+            "offset_mv": 0.001347482734503913,
+            "pass": false
+          },
+          {
+            "load_pf": 8,
+            "gain_db": 97.2122700645606,
+            "ugbw_mhz": 21.181890181855394,
+            "pm_deg": 69.04915179689333,
+            "overshoot_pct": 0.4664915993390917,
+            "error_pct": 0.0020438185229787464,
+            "power_uw": 435.60660085116893,
+            "offset_mv": 0.00134748273483698,
+            "pass": false
+          },
+          {
+            "load_pf": 16,
+            "gain_db": 97.21226996913839,
+            "ugbw_mhz": 19.38627466291167,
+            "pm_deg": 57.46882492238268,
+            "overshoot_pct": 6.621942574289941,
+            "error_pct": 0.0020440273470478942,
+            "power_uw": 435.6066008511749,
+            "offset_mv": 0.0013474827352810692,
+            "pass": false
+          }
+        ],
+        "passed": 0,
+        "sha256": {
+          "evidence.json": "42fe51b29ae8693193290ecd624668e1960b35ecd96ad625c2cf6bdf8e5fc47f",
+          "bridge.il": "54087e5354b557192f281f267a537c89b4a4217809b0bb9f3f32cc5b2fd2df3e",
+          "netlist": "395e3a750d416df7dbebb6d81a41281a972d7ccdd8dad655767aeb5bcf513fbc",
+          "request.json": "c9d382cbe6d14e36d87a46ddbfdf182e5210d5b3e7d17f26c6c351d475f11fcc",
+          "source-after.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319",
+          "amp.il": "cddc8fc67bbdef8873cce60ff8da0c02ed25ac0a966608f5eec0eff03085892b",
+          "harness.spectre": "aace0d0cc3e2521fc15f79e9bfeeba811ddeed8829ffef7f4c67b21754886265",
+          "candidate.tsv": "72fa30d323c6ef1fee46b435946bbc9fac7c5a2ea615795bd57dd56c39bce48e",
+          "spectre.log": "2ba187ed28bfd8e1159296e70a2c80be7f0eb3ff9710178be539c1aa4a18a66e",
+          "metrics.json": "4e92d468d6b0baa6b48a71520a86f1a9a39900cd51ba8ed93f1bef9bdf22e810",
+          "ac.csv": "3757f6e10ea7e098b8a3124acb7e0f04e80736fa667f3320bfb820d0685f80cc",
+          "waveforms.csv": "10ff1dc7436b9901ca3edf598a3ae4480e997c1f2bd357c913ae49efb55852f2",
+          "virtuoso.log": "547314768cbeca75ea4bf06a88f1a53b65c7fade8b9af1e7981446048fa79736",
+          "source.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319"
+        },
+        "finishedAt": "2026-12-15T16:26:13.665857+00:00"
+      },
+      "resultHash": "5bf217c9f7229848f3d002386b48d648976daa2505492b5efa21aefd4f175120",
+      "time": "2026-12-15T16:29:32.725Z"
+    },
+    {
+      "id": "r02",
+      "params": {
+        "w": 12,
+        "ib": 12,
+        "cc": 3
+      },
+      "decision": {
+        "method": "model",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "servedBy": "Qwen2.5-1.5B-Instruct",
+        "options": [
+          {
+            "code": "A",
+            "w": 10,
+            "ib": 12,
+            "cc": 2
+          },
+          {
+            "code": "B",
+            "w": 16,
+            "ib": 12,
+            "cc": 3
+          },
+          {
+            "code": "C",
+            "w": 8,
+            "ib": 12,
+            "cc": 2
+          },
+          {
+            "code": "D",
+            "w": 12,
+            "ib": 12,
+            "cc": 3
+          },
+          {
+            "code": "E",
+            "w": 6,
+            "ib": 12,
+            "cc": 2
+          }
+        ],
+        "promptHash": "2cce289616b3c66ca2442a91daf38606a2bf5e5fd53148866b9128ee971d7c40",
+        "replyHash": "6646313098db15c059d118f202a2faf044c88ef585278b8bca1ec0696cbac794",
+        "generated": 14,
+        "code": "D",
+        "params": {
+          "w": 12,
+          "ib": 12,
+          "cc": 3
+        }
+      },
+      "grade": {
+        "ok": true,
+        "passed": 21,
+        "total": 21,
+        "worst": {
+          "gain_db": 101.96746843752855,
+          "ugbw_mhz": 8.58133175283475,
+          "pm_deg": 67.49904310333937,
+          "overshoot_pct": 0.8616749213490316,
+          "error_pct": 0.0012036471249698977,
+          "power_uw": 218.15986584756547,
+          "offset_mv": 0.0005898417697602909
+        },
+        "goals": [],
+        "bad": [],
+        "loss": 0
+      },
+      "result": {
+        "ok": true,
+        "id": "r02",
+        "command": "run",
+        "source": "RelayAmp",
+        "sourceLib": "Relay_6b3fbb9325b0",
+        "candidate": "CR_r02",
+        "candidateLib": "Relay_6b3fbb9325b0",
+        "checks": {
+          "sourceUnchanged": true,
+          "checkSave": true,
+          "reopened": true,
+          "netlistMatched": true,
+          "spectre": true
+        },
+        "params": {
+          "w": 12,
+          "ib": 12,
+          "cc": 3
+        },
+        "cases": [
+          {
+            "load_pf": 5,
+            "gain_db": 101.96746954155826,
+            "ugbw_mhz": 9.016229616391618,
+            "pm_deg": 79.7006829853154,
+            "overshoot_pct": 0,
+            "error_pct": 0.0012036471249698977,
+            "power_uw": 218.15986584755808,
+            "offset_mv": 0.0005898417692051794,
+            "pass": true
+          },
+          {
+            "load_pf": 8,
+            "gain_db": 101.96746924053213,
+            "ugbw_mhz": 8.931196382337845,
+            "pm_deg": 76.07708483043876,
+            "overshoot_pct": 0,
+            "error_pct": 0.0010154809028106726,
+            "power_uw": 218.15986584756547,
+            "offset_mv": 0.0005898417697602909,
+            "pass": true
+          },
+          {
+            "load_pf": 16,
+            "gain_db": 101.96746843752855,
+            "ugbw_mhz": 8.58133175283475,
+            "pm_deg": 67.49904310333937,
+            "overshoot_pct": 0.8616749213490316,
+            "error_pct": 0.0009983880306929649,
+            "power_uw": 218.15986584756473,
+            "offset_mv": 0.0005898417695382463,
+            "pass": true
+          }
+        ],
+        "passed": 3,
+        "sha256": {
+          "evidence.json": "ef6c0ea19f56c710efaff86e41e5303ef5ed10cad706a0e05a9d69c8a117810d",
+          "bridge.il": "54087e5354b557192f281f267a537c89b4a4217809b0bb9f3f32cc5b2fd2df3e",
+          "netlist": "d72d25a963390fbf8eff17f62ba42af8d356e04f423460a11f88c87d0339aec8",
+          "request.json": "6fea13d14cecb06ef228fc87115e68f6a973d165c91e586089c45a2d082020bb",
+          "source-after.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319",
+          "amp.il": "cddc8fc67bbdef8873cce60ff8da0c02ed25ac0a966608f5eec0eff03085892b",
+          "harness.spectre": "f4b3fd31506dc98e415859f1ca682f0e84b82f5f5dc9b1e6c39f8741bf17975a",
+          "candidate.tsv": "550fb9860060bdfa60f802020bd62b09e181900f3e655da11c9a867f38d5be9f",
+          "spectre.log": "320d1e308ac61e37585ee0bd2522b18ccd6c5fabd317d8480a1650b6bf064e96",
+          "metrics.json": "c352c8ee8f99733de159f8acad2604f89b15b20f817f8079c95f5dcbadbce1da",
+          "ac.csv": "732dc4294bc426002694941655d8491d4a3c71eed0a6845291e8c2746d0d6b7d",
+          "waveforms.csv": "561853d92c34684aaedb11d075799a44971e3740f341d8a9dca4820271f46eb0",
+          "virtuoso.log": "6a7c81c3fb22fafed14c0116e89c260cd2c7a0d76dcfdb3373633984eea0541a",
+          "source.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319"
+        },
+        "finishedAt": "2026-12-15T16:32:06.597295+00:00"
+      },
+      "resultHash": "598b531e7cad690a5af008891f32c71e634c1df58d61c32dbd0f45363913c212",
+      "time": "2026-12-15T16:32:06.726Z"
+    },
+    {
+      "id": "r03",
+      "params": {
+        "w": 8,
+        "ib": 12,
+        "cc": 2
+      },
+      "decision": {
+        "method": "model",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "servedBy": "Qwen2.5-1.5B-Instruct",
+        "options": [
+          {
+            "code": "A",
+            "w": 10,
+            "ib": 12,
+            "cc": 2
+          },
+          {
+            "code": "B",
+            "w": 16,
+            "ib": 12,
+            "cc": 3
+          },
+          {
+            "code": "C",
+            "w": 10,
+            "ib": 12,
+            "cc": 3
+          },
+          {
+            "code": "D",
+            "w": 8,
+            "ib": 12,
+            "cc": 2
+          },
+          {
+            "code": "E",
+            "w": 8,
+            "ib": 12,
+            "cc": 3
+          }
+        ],
+        "promptHash": "0d603ff206ab051b0c4e22aff430bf30c6a7777278f75c5c1fa7d6ed53d770cc",
+        "replyHash": "6646313098db15c059d118f202a2faf044c88ef585278b8bca1ec0696cbac794",
+        "generated": 14,
+        "code": "D",
+        "params": {
+          "w": 8,
+          "ib": 12,
+          "cc": 2
+        }
+      },
+      "grade": {
+        "ok": true,
+        "passed": 21,
+        "total": 21,
+        "worst": {
+          "gain_db": 100.21485832813242,
+          "ugbw_mhz": 10.2506257819619,
+          "pm_deg": 64.8721392429984,
+          "overshoot_pct": 2.1152504852619547,
+          "error_pct": 0.0013790080573006236,
+          "power_uw": 218.14675656336306,
+          "offset_mv": 0.0007986274853655217
+        },
+        "goals": [],
+        "bad": [],
+        "loss": 0
+      },
+      "result": {
+        "ok": true,
+        "id": "r03",
+        "command": "run",
+        "source": "RelayAmp",
+        "sourceLib": "Relay_6b3fbb9325b0",
+        "candidate": "CR_r03",
+        "candidateLib": "Relay_6b3fbb9325b0",
+        "checks": {
+          "sourceUnchanged": true,
+          "checkSave": true,
+          "reopened": true,
+          "netlistMatched": true,
+          "spectre": true
+        },
+        "params": {
+          "w": 8,
+          "ib": 12,
+          "cc": 2
+        },
+        "cases": [
+          {
+            "load_pf": 5,
+            "gain_db": 100.21485906645904,
+            "ugbw_mhz": 10.978926353795016,
+            "pm_deg": 79.01585979048191,
+            "overshoot_pct": 0,
+            "error_pct": 0.0012954944806908841,
+            "power_uw": 218.14675656335928,
+            "offset_mv": 0.0007986274842552987,
+            "pass": true
+          },
+          {
+            "load_pf": 8,
+            "gain_db": 100.21485886517014,
+            "ugbw_mhz": 10.82890639319938,
+            "pm_deg": 74.69069632468201,
+            "overshoot_pct": 0,
+            "error_pct": 0.0012899153983836342,
+            "power_uw": 218.14675656336306,
+            "offset_mv": 0.0007986274853655217,
+            "pass": true
+          },
+          {
+            "load_pf": 16,
+            "gain_db": 100.21485832813242,
+            "ugbw_mhz": 10.2506257819619,
+            "pm_deg": 64.8721392429984,
+            "overshoot_pct": 2.1152504852619547,
+            "error_pct": 0.0013790080573006236,
+            "power_uw": 218.14675656335172,
+            "offset_mv": 0.0007986274828120088,
+            "pass": true
+          }
+        ],
+        "passed": 3,
+        "sha256": {
+          "evidence.json": "49f95de543e4801d66f9c21913327a73eb3a8cc9550124c4949fc0b183fe7d0e",
+          "bridge.il": "54087e5354b557192f281f267a537c89b4a4217809b0bb9f3f32cc5b2fd2df3e",
+          "netlist": "9b2f484e7358c19bdb1b841763e3f3726604745a650c7745d8757d05e8c28fa9",
+          "request.json": "5ca4fb9a6c6b2f3fcab240d29db0c80c5c60b4d134fd5894239f4d717045beb7",
+          "source-after.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319",
+          "amp.il": "cddc8fc67bbdef8873cce60ff8da0c02ed25ac0a966608f5eec0eff03085892b",
+          "harness.spectre": "f113319e62edb30b10aff55c5343099527ac54f9aa9ab82698480f6bcc9d5171",
+          "candidate.tsv": "c8182368f24713cbf6e6f28f578398eaa6cb66bb6a2edcda0bbd60628483f8de",
+          "spectre.log": "c2ca1e65be3efb3cdae592cf872fd7a3320509d82ae4d0cf47d178ed3cd34584",
+          "metrics.json": "3c3cc244179db1fcb1aa4f57cf15f68b60303714d00d092c3ddd58126efbcf21",
+          "ac.csv": "61ccdbb66a48cdf2e9be74128c105720da2c503ff461eb3c789894938a9bfd70",
+          "waveforms.csv": "e60e184f03413de01fcf67ce11fa770487420455d104eb4ff1b76afabf3187ef",
+          "virtuoso.log": "039bdfeeafb44cb0d6091315da160a734d89125674c71979387d6778506d79ed",
+          "source.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319"
+        },
+        "finishedAt": "2026-12-15T16:33:19.291945+00:00"
+      },
+      "resultHash": "2f32b7dd5f35949a46c28a42837373a7413ab32915c6f93631bd3ed23a196d96",
+      "time": "2026-12-15T16:33:19.456Z"
+    }
+  ],
+  "status": "目标已满足",
+  "best": "r03",
+  "pending": null,
+  "updated": "2026-12-15T16:33:19.462Z",
+  "next": null,
+  "finished": true
+}

@@ -1,0 +1,111 @@
+{
+ "format": "chiprelay-sky/1",
+ "model": "5efa041a988893c1a3580d0ecd57870ea3146b27741c7d42b56baaa336b9549e",
+ "core": "44a8b2127ad5f2bb3c09f0750da114f97052d78ec9653997107b05d7a4095235",
+ "recipe": "98e65fb74dc9d33015d9a692f01430ee55868ff32b210cc27104990ed2f7bc5f",
+ "ib": 12,
+ "cc": 2,
+ "rz": 0,
+ "mode": "smoke",
+ "limits": {
+  "gain_db": [
+   ">=",
+   50
+  ],
+  "ugbw_mhz": [
+   ">=",
+   5
+  ],
+  "pm_deg": [
+   ">=",
+   60
+  ],
+  "overshoot_pct": [
+   "<=",
+   6
+  ],
+  "error_pct": [
+   "<=",
+   0.1
+  ],
+  "power_uw": [
+   "<=",
+   400
+  ],
+  "offset_mv": [
+   "<=",
+   5
+  ]
+ },
+ "jobs": [
+  [
+   "tt",
+   1800,
+   27,
+   0
+  ]
+ ],
+ "loads": [
+  5,
+  8,
+  16
+ ],
+ "simulator": "ngspice-46 : Circuit level simulation program",
+ "stage": "pre",
+ "results": [
+  {
+   "case": [
+    "tt",
+    1800,
+    27,
+    0
+   ],
+   "rows": [
+    {
+     "load": 5,
+     "gain_db": 81.84390018805644,
+     "ugbw_mhz": 7.8919096777723405,
+     "pm_deg": 64.4700691703199,
+     "overshoot_pct": 2.186039891999947,
+     "error_pct": 0.06671726429996472,
+     "power_uw": 217.45686101562,
+     "offset_mv": 0.06353948720005942,
+     "signed_mv": -0.06353948720005942
+    },
+    {
+     "load": 8,
+     "gain_db": 81.84390016439872,
+     "ugbw_mhz": 7.483923905218448,
+     "pm_deg": 57.38426432664839,
+     "overshoot_pct": 7.199677855999953,
+     "error_pct": 0.07442355419995383,
+     "power_uw": 217.45686101598,
+     "offset_mv": 0.06353948729997949,
+     "signed_mv": -0.06353948729997949
+    },
+    {
+     "load": 16,
+     "gain_db": 81.8439001011739,
+     "ugbw_mhz": 6.460471178919961,
+     "pm_deg": 45.262979145677235,
+     "overshoot_pct": 17.516153596000006,
+     "error_pct": 0.8839396080000395,
+     "power_uw": 217.45686101598,
+     "offset_mv": 0.06353948720005942,
+     "signed_mv": -0.06353948720005942
+    }
+   ],
+   "files": {
+    "bench.cir": "b11196db230b20a524ad2041c971d438cedb109396dd02129581e00bcf7ab642",
+    ".spiceinit": "d2ef82ad5b8d4f31a2ee82e64eeba5c3e18e9f5d1f3c869583bdebf4f4d0ce6d",
+    "a5.txt": "6e4b06f1c462ad53676bd0cc2af4947e993e76dadeb956d47569680d8d01ec4a",
+    "t5.txt": "b694c709bf5b197c91568f25ff094e205a609eef740fa60135d7f865fc405a13",
+    "a8.txt": "6909c5e12a0a13026aafcf80ef2db2f6e6d8392e6eec82c0b8b9492aa58baa90",
+    "t8.txt": "2ebf5d757c56671138f434fabe7afc247c3014c48279afe073fddc70ef489142",
+    "a16.txt": "bd134d5b888585e816972bbce19a93cac594c96cfa2f399fe6668104e0cef676",
+    "t16.txt": "6aed15a3d96b51f37b84d549737dcd99f56fc50352358a73442cf0318eb117dd"
+   }
+  }
+ ],
+ "checksum": "f65f8d55e649116f4ab571cc0baf06c0777f8b0145ecb4ad05da8ae60ec530d3"
+}

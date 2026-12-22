@@ -1,0 +1,535 @@
+{
+  "source": {
+    "ports": {
+      "vp": [
+        "input",
+        "vp"
+      ],
+      "vm": [
+        "input",
+        "vm"
+      ],
+      "vdd": [
+        "inputOutput",
+        "vdd"
+      ],
+      "vss": [
+        "inputOutput",
+        "vss"
+      ],
+      "out": [
+        "output",
+        "out"
+      ]
+    },
+    "instances": {
+      "M7": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "out",
+          "B": "vss",
+          "G": "bias",
+          "S": "vss"
+        },
+        "props": {
+          "w": "80u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M2": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vx",
+          "B": "vss",
+          "G": "vp",
+          "S": "tail"
+        },
+        "props": {
+          "w": "16u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M1": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vd",
+          "B": "vss",
+          "G": "vm",
+          "S": "tail"
+        },
+        "props": {
+          "w": "16u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M5": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "tail",
+          "B": "vss",
+          "G": "bias",
+          "S": "vss"
+        },
+        "props": {
+          "w": "10u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M8": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "bias",
+          "B": "vss",
+          "G": "bias",
+          "S": "vss"
+        },
+        "props": {
+          "w": "10u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M6": {
+        "master": [
+          "analogLib",
+          "pmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "out",
+          "B": "vdd",
+          "G": "vx",
+          "S": "vdd"
+        },
+        "props": {
+          "w": "320u",
+          "model": "Tp",
+          "l": "1u"
+        }
+      },
+      "M4": {
+        "master": [
+          "analogLib",
+          "pmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vx",
+          "B": "vdd",
+          "G": "vd",
+          "S": "vdd"
+        },
+        "props": {
+          "w": "20u",
+          "model": "Tp",
+          "l": "1u"
+        }
+      },
+      "M3": {
+        "master": [
+          "analogLib",
+          "pmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vd",
+          "B": "vdd",
+          "G": "vd",
+          "S": "vdd"
+        },
+        "props": {
+          "w": "20u",
+          "model": "Tp",
+          "l": "1u"
+        }
+      },
+      "CC": {
+        "master": [
+          "analogLib",
+          "cap",
+          "symbol"
+        ],
+        "nets": {
+          "MINUS": "out",
+          "PLUS": "vx"
+        },
+        "props": {
+          "c": "2p"
+        }
+      },
+      "Iref": {
+        "master": [
+          "analogLib",
+          "idc",
+          "symbol"
+        ],
+        "nets": {
+          "PLUS": "vdd",
+          "MINUS": "bias"
+        },
+        "props": {
+          "idc": "24u"
+        }
+      }
+    },
+    "view": [
+      "Relay_6b3fbb9325b0",
+      "RelayAmp",
+      "schematic"
+    ]
+  },
+  "candidate": {
+    "ports": {
+      "vp": [
+        "input",
+        "vp"
+      ],
+      "vm": [
+        "input",
+        "vm"
+      ],
+      "vdd": [
+        "inputOutput",
+        "vdd"
+      ],
+      "vss": [
+        "inputOutput",
+        "vss"
+      ],
+      "out": [
+        "output",
+        "out"
+      ]
+    },
+    "instances": {
+      "M7": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "out",
+          "B": "vss",
+          "G": "bias",
+          "S": "vss"
+        },
+        "props": {
+          "w": "80u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M2": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vx",
+          "B": "vss",
+          "G": "vp",
+          "S": "tail"
+        },
+        "props": {
+          "w": "16u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M1": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vd",
+          "B": "vss",
+          "G": "vm",
+          "S": "tail"
+        },
+        "props": {
+          "w": "16u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M5": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "tail",
+          "B": "vss",
+          "G": "bias",
+          "S": "vss"
+        },
+        "props": {
+          "w": "10u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M8": {
+        "master": [
+          "analogLib",
+          "nmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "bias",
+          "B": "vss",
+          "G": "bias",
+          "S": "vss"
+        },
+        "props": {
+          "w": "10u",
+          "model": "Tn",
+          "l": "1u"
+        }
+      },
+      "M6": {
+        "master": [
+          "analogLib",
+          "pmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "out",
+          "B": "vdd",
+          "G": "vx",
+          "S": "vdd"
+        },
+        "props": {
+          "w": "320u",
+          "model": "Tp",
+          "l": "1u"
+        }
+      },
+      "M4": {
+        "master": [
+          "analogLib",
+          "pmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vx",
+          "B": "vdd",
+          "G": "vd",
+          "S": "vdd"
+        },
+        "props": {
+          "w": "20u",
+          "model": "Tp",
+          "l": "1u"
+        }
+      },
+      "M3": {
+        "master": [
+          "analogLib",
+          "pmos4",
+          "symbol"
+        ],
+        "nets": {
+          "D": "vd",
+          "B": "vdd",
+          "G": "vd",
+          "S": "vdd"
+        },
+        "props": {
+          "w": "20u",
+          "model": "Tp",
+          "l": "1u"
+        }
+      },
+      "CC": {
+        "master": [
+          "analogLib",
+          "cap",
+          "symbol"
+        ],
+        "nets": {
+          "MINUS": "out",
+          "PLUS": "vx"
+        },
+        "props": {
+          "c": "2p"
+        }
+      },
+      "Iref": {
+        "master": [
+          "analogLib",
+          "idc",
+          "symbol"
+        ],
+        "nets": {
+          "PLUS": "vdd",
+          "MINUS": "bias"
+        },
+        "props": {
+          "idc": "24u"
+        }
+      }
+    },
+    "view": [
+      "Relay_6b3fbb9325b0",
+      "CR_r01",
+      "schematic"
+    ]
+  },
+  "netlist": {
+    "M7": [
+      [
+        "out",
+        "bias",
+        "vss",
+        "vss"
+      ],
+      "Tn",
+      {
+        "w": "80u",
+        "l": "1u"
+      }
+    ],
+    "M2": [
+      [
+        "vx",
+        "vp",
+        "tail",
+        "vss"
+      ],
+      "Tn",
+      {
+        "w": "16u",
+        "l": "1u"
+      }
+    ],
+    "M1": [
+      [
+        "vd",
+        "vm",
+        "tail",
+        "vss"
+      ],
+      "Tn",
+      {
+        "w": "16u",
+        "l": "1u"
+      }
+    ],
+    "M5": [
+      [
+        "tail",
+        "bias",
+        "vss",
+        "vss"
+      ],
+      "Tn",
+      {
+        "w": "10u",
+        "l": "1u"
+      }
+    ],
+    "M8": [
+      [
+        "bias",
+        "bias",
+        "vss",
+        "vss"
+      ],
+      "Tn",
+      {
+        "w": "10u",
+        "l": "1u"
+      }
+    ],
+    "M6": [
+      [
+        "out",
+        "vx",
+        "vdd",
+        "vdd"
+      ],
+      "Tp",
+      {
+        "w": "320u",
+        "l": "1u"
+      }
+    ],
+    "M4": [
+      [
+        "vx",
+        "vd",
+        "vdd",
+        "vdd"
+      ],
+      "Tp",
+      {
+        "w": "20u",
+        "l": "1u"
+      }
+    ],
+    "M3": [
+      [
+        "vd",
+        "vd",
+        "vdd",
+        "vdd"
+      ],
+      "Tp",
+      {
+        "w": "20u",
+        "l": "1u"
+      }
+    ],
+    "CC": [
+      [
+        "vx",
+        "out"
+      ],
+      "capacitor",
+      {
+        "c": "2p"
+      }
+    ],
+    "Iref": [
+      [
+        "vdd",
+        "bias"
+      ],
+      "isource",
+      {
+        "dc": "24u",
+        "type": "dc"
+      }
+    ]
+  }
+}

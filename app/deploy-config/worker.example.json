@@ -1,0 +1,6 @@
+{
+  "url": "https://relay.example.org",
+  "ca": "/etc/relay/ca.pem",
+  "cert": "/etc/relay/compute01.pem",
+  "key": "/etc/relay/compute01.key"
+}

@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "id": "r01",
+  "command": "run",
+  "source": "RelayAmp",
+  "sourceLib": "Relay_6b3fbb9325b0",
+  "candidate": "CR_r01",
+  "candidateLib": "Relay_6b3fbb9325b0",
+  "checks": {
+    "sourceUnchanged": true,
+    "checkSave": true,
+    "reopened": true,
+    "netlistMatched": true,
+    "spectre": true
+  },
+  "params": {
+    "w": 16,
+    "ib": 24,
+    "cc": 2
+  },
+  "cases": [
+    {
+      "load_pf": 5,
+      "gain_db": 97.21227010031876,
+      "ugbw_mhz": 21.720382554407774,
+      "pm_deg": 74.69363776535494,
+      "overshoot_pct": 0,
+      "error_pct": 0.002043818516983542,
+      "power_uw": 435.6066008511691,
+      "offset_mv": 0.001347482734503913,
+      "pass": false
+    },
+    {
+      "load_pf": 8,
+      "gain_db": 97.2122700645606,
+      "ugbw_mhz": 21.181890181855394,
+      "pm_deg": 69.04915179689333,
+      "overshoot_pct": 0.4664915993390917,
+      "error_pct": 0.0020438185229787464,
+      "power_uw": 435.60660085116893,
+      "offset_mv": 0.00134748273483698,
+      "pass": false
+    },
+    {
+      "load_pf": 16,
+      "gain_db": 97.21226996913839,
+      "ugbw_mhz": 19.38627466291167,
+      "pm_deg": 57.46882492238268,
+      "overshoot_pct": 6.621942574289941,
+      "error_pct": 0.0020440273470478942,
+      "power_uw": 435.6066008511749,
+      "offset_mv": 0.0013474827352810692,
+      "pass": false
+    }
+  ],
+  "passed": 0,
+  "sha256": {
+    "evidence.json": "42fe51b29ae8693193290ecd624668e1960b35ecd96ad625c2cf6bdf8e5fc47f",
+    "bridge.il": "54087e5354b557192f281f267a537c89b4a4217809b0bb9f3f32cc5b2fd2df3e",
+    "netlist": "395e3a750d416df7dbebb6d81a41281a972d7ccdd8dad655767aeb5bcf513fbc",
+    "request.json": "c9d382cbe6d14e36d87a46ddbfdf182e5210d5b3e7d17f26c6c351d475f11fcc",
+    "source-after.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319",
+    "amp.il": "cddc8fc67bbdef8873cce60ff8da0c02ed25ac0a966608f5eec0eff03085892b",
+    "harness.spectre": "aace0d0cc3e2521fc15f79e9bfeeba811ddeed8829ffef7f4c67b21754886265",
+    "candidate.tsv": "72fa30d323c6ef1fee46b435946bbc9fac7c5a2ea615795bd57dd56c39bce48e",
+    "spectre.log": "2ba187ed28bfd8e1159296e70a2c80be7f0eb3ff9710178be539c1aa4a18a66e",
+    "metrics.json": "4e92d468d6b0baa6b48a71520a86f1a9a39900cd51ba8ed93f1bef9bdf22e810",
+    "ac.csv": "3757f6e10ea7e098b8a3124acb7e0f04e80736fa667f3320bfb820d0685f80cc",
+    "waveforms.csv": "10ff1dc7436b9901ca3edf598a3ae4480e997c1f2bd357c913ae49efb55852f2",
+    "virtuoso.log": "547314768cbeca75ea4bf06a88f1a53b65c7fade8b9af1e7981446048fa79736",
+    "source.tsv": "41d71d5fa6d32c88da429617d81bc2784b0f2aa153cd61d99920a183c3df1319"
+  },
+  "finishedAt": "2026-12-15T16:26:13.665857+00:00"
+}

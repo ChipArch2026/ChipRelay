@@ -1,0 +1,57 @@
+.if-page{font-variant-numeric:tabular-nums}
+.if-tools,.if-tools>div,.if-line,.if-owner,.if-page .cap>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.if-tools,.if-line{justify-content:space-between}
+.if-tools{margin-bottom:15px}
+.if-tools>div{min-width:0}
+.if-tools button,.if-page .cap button{margin:0;white-space:normal}
+.if-tools button.chosen{padding:9px 14px;background:#dff3eb;border-color:#acd2c5}
+.if-route{display:grid;grid-template-columns:1fr minmax(130px,.52fr) 1fr;padding:24px 26px;color:#dbf6e8;background:#103f38;gap:28px;align-items:center}
+.if-end{min-width:0}
+.if-end>span,.if-wire span{font-size:13px;color:#a4dac7;letter-spacing:.3px}
+.if-end b{display:block;color:white;font-size:21px;margin:4px 0 2px;font-weight:600}
+.if-end code{display:inline-block;color:#b7f2d9;font:500 15px/1.5 Consolas,monospace;margin-left:5px}
+.if-owner{margin-top:12px;min-height:34px}
+.if-owner button{padding:4px 12px;background:#a3edcb;border-color:#a3edcb;color:#104337}
+.if-wire{text-align:center}
+.if-wire i{display:block;position:relative;height:2px;background:#80d9b0;margin:12px 1px}
+.if-wire i:before,.if-wire i:after{content:'';position:absolute;top:50%}
+.if-wire i:before{width:8px;height:8px;border-radius:50%;background:#80d9b0;left:0;transform:translateY(-50%)}
+.if-wire i:after{right:0;width:10px;height:10px;border:solid #80d9b0;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.if-basis{background:#f8fbf9;color:#516c63;padding:13px 21px;font-size:13px}
+.if-check{display:grid;grid-template-columns:minmax(170px,1fr) minmax(90px,.5fr) 88px minmax(160px,1.45fr);gap:16px;align-items:center;padding:13px 21px;border-bottom:1px solid #e4eee9}
+.if-check strong{font:600 19px/1.4 Arial,sans-serif}
+.if-check>div:last-child{font-size:13px;color:#4d6d62}
+.if-red{color:#b44921}.if-green{color:#09654e}
+.if-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));font-size:13px;margin:17px 0 8px;gap:15px}
+.if-params small{font-size:15px;font-weight:600;color:#174e42}
+.if-todo{padding:13px 21px 16px;background:#eef7f3;border-color:#cfe5db;color:#30564b;line-height:1.8}
+.if-todo b{font-size:16px;color:#114837}
+.if-help{padding:7px 0 0;color:#0e614e}
+.if-states .row>div:first-child{flex:1 1 32%}.if-states .row>div:last-child{flex:1 1 58%}
+.if-page .scroll td,.if-page .scroll th{padding-block:10px}
+.if-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.if-edit-col{min-width:0}.if-edit-col>b{display:block;color:#08634c;margin:5px 0 8px}
+.if-sample,.if-preview{padding:11px 14px;color:#165545;background:#e6f5ef;margin-bottom:14px;border-radius:7px}
+.if-sample p{margin:5px 0 10px}
+.if-preview{position:sticky;top:-20px;background:#174d43;color:#f6fffa;font-size:13px;z-index:1}
+dialog:has(.if-edit){width:min(750px,96vw)}
+@media(max-width:1050px){.if-route{gap:15px}.if-check{gap:11px;grid-template-columns:minmax(145px,1fr) minmax(82px,.45fr) 70px 1fr}}
+@media(max-width:720px){
+ .if-route{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:17px}
+ .if-end b{font-size:18px}.if-owner{margin-top:5px}.if-end code{font-size:13px}
+ .if-wire{display:flex;align-items:center;gap:12px}.if-wire i{flex:1}
+ .if-reading table,.if-reading tbody{display:block}
+ .if-reading thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .if-reading tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 12px;padding:13px 15px;border-top:1px solid #e1eae5}
+ .if-reading .scroll td,.if-reading .scroll td:first-child{padding:0;min-width:0;border:0}
+ .if-reading td:nth-child(1){font-weight:600}.if-reading td:nth-child(6){grid-row:1;grid-column:2;text-align:right}
+ .if-reading td:before{display:block;color:#547368;font-size:12px}
+ .if-reading td:nth-child(2):before{content:"发送 VOH"}.if-reading td:nth-child(3):before{content:"发送 VOL"}
+ .if-reading td:nth-child(4):before{content:"接收脉宽"}.if-reading td:nth-child(5):before{content:"实际动作延时"}
+ .if-reading td small{display:inline;margin-left:5px}
+ .if-check{grid-template-columns:1fr auto auto;padding:13px 15px;gap:6px 9px}
+ .if-check>div:last-child{grid-column:1/-1}.if-check>div:last-child:empty{display:none}
+ .if-check strong{font-size:17px}.if-basis,.if-todo{padding:12px 15px}
+ .if-states .row>div{flex:1 1 100%!important}.if-tools button{font-size:13px}.if-page .cap>div{min-width:0}
+ .if-edit{grid-template-columns:minmax(0,1fr)}.if-edit label{font-size:13px}
+}

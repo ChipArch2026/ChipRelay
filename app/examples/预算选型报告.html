@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>项目交接 · RC 预算选型练习 · 1</title><style>body{font:15px/1.7 system-ui,sans-serif;color:#1c3431;max-width:1100px;padding:32px;margin:auto;overflow-wrap:anywhere}article{border-top:2px solid #18836c;margin:28px 0}h1,h2{color:#075947}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px;border:1px solid #dce6e3}button{color:#23433c;background:none;border:0}.bad,.loss{color:#b52f26}tr{break-inside:avoid}.trialCard{padding:12px;border:1px solid #ccc;margin:10px 0}.trialStats{display:flex;gap:16px;flex-wrap:wrap;margin-block:12px}.trialStats strong{display:block}.scroller{overflow:auto}small{color:#5a706a}.trialCompare{padding:14px;background:#f5f9f7;margin:18px 0}.allocation{padding:12px;background:#f5faf7;margin-block:12px}.allocResult{margin-block:10px}.plotScroll{overflow:auto}.plotScroll svg{display:block;max-width:720px;min-width:520px;margin:auto}.batchBoard{border:1px solid #d5e3dc;margin-top:16px;padding:14px}.batchLead{background:#ecf6f1;padding:12px}.batchBoard small,.trialCompare small{display:block}.trialCompare td,.trialCompare th{white-space:nowrap}.gain{color:#096650}.verdict{color:#095c49}.blocked{color:#a0371b}summary{font-weight:bold;cursor:pointer}details{margin-block:10px}@media(max-width:620px){body{padding:12px}}@media print{.scroller{overflow:visible}table{font-size:10px}.trialCard{break-before:page}.trialCompare td,.trialCompare th{white-space:normal}}</style>
+ <small>芯构 / ChipRelay　·　单机记录，仅供自检　·　2026/12/15 22:51:24</small><h1>RC 预算选型练习 · 1</h1><p>教学练习。在给定峰值电流预算下，提高 100 µs 时两档负载的最低输出电压。</p><p>按当前冻结计划复核，未覆盖项、模型准确性和整芯片签核需另行验证。</p>
+ <article><h2>RC 驱动级 · V1　可提交</h2><p>负责人　本地用户　上游　无</p><p>教学条件，1 V 幅度、1 ns 上升沿。100 nF 与 200 nF 两档负载，检查 100 µs 时的输出电压与 0 至 100 µs 内电压源向负载提供的峰值电流。</p><p>检查项全部通过</p>
+ <p>4/4 项通过 · R2 · 参数对照 · 候选复测 / ChipRelay-Pebe8953fa24848bd-M1-V1-5-4.zip / 候选复测 / Pebe8953fa24848bd.M1.v1</p><div class="scroller"><table><thead><tr><th>验证指标</th><th>验收要求</th><th>C100</th><th>C200</th><th>最差裕量</th></tr></thead><tbody><tr><td><b>建立电压</b></td><td>≥ 0.6 V</td><td><button title="E1 · 通过 · 3" class="reading " disabled>0.930516</button></td><td><button title="E2 · 通过 · 4" class="reading " disabled>0.736401</button></td><td class="gain">+0.136401 V</td></tr><tr><td><b>峰值供电电流</b></td><td>≤ 4.5 mA</td><td><button title="E3 · 通过 · 3" class="reading " disabled>2.66663</button></td><td><button title="E4 · 通过 · 4" class="reading " disabled>2.66665</button></td><td class="gain">+1.83335 mA</td></tr></tbody></table></div>
+ <section class="batchBoard">
+ <div class="split"><div><small>批量对照 #5　·　V1 / R2　·　本地用户</small><h3>R2 · 参数对照</h3></div><span class="badge done">已采用 #5-4</span></div>
+ <div class="batchLead"><div><b>建立电压　≥ 0.6 V</b><p>#5-4 的最差工况裕量在合格候选中最大。</p></div>
+ <div><b>6 / 6 已复算</b><small>24 / 24 次分析</small></div></div>
+ <div class="allocation" data-key="M1:5-1"><p><b>本批预算　峰值供电电流 ≤ 3 mA</b>　<span class="muted">模块门限 峰值供电电流 ≤ 4.5 mA</span></p><p class="hint">依据　教学假设 · 驱动级在本次系统分配中最多可提供 3 mA。</p>
+ 
+ <div class="allocPlot" aria-live="polite"><div class="allocResult"><b>冻结预算　峰值供电电流 ≤ 3 mA</b><p>电阻 (Ω) 375　·　建立电压 0.736401 V</p><small>3 / 6 个候选满足条件 · 3 个帕累托最优候选</small></div><div class="plotScroll"><svg viewBox="0 0 660 257" width="100%" role="img" aria-label="最差工况下各候选的预算占用与优先指标">
+ <rect x="64" y="22" width="189.67137785629762" height="186" fill="#e6f5ee"/>
+ <text x="64" y="14" text-anchor="start" fill="#536d68" font-size="12">建立电压 (V)</text>
+ <line x1="64" y1="157.52234293811995" x2="624" y2="157.52234293811995" stroke="#dce6e3" stroke-dasharray=""/><text x="58" y="161.52234293811995" text-anchor="end" fill="#536d68" font-size="12">0.7</text><line x1="64" y1="100.83835616438354" x2="624" y2="100.83835616438354" stroke="#dce6e3" stroke-dasharray=""/><text x="58" y="104.83835616438354" text-anchor="end" fill="#536d68" font-size="12">0.8</text><line x1="64" y1="44.15436939064713" x2="624" y2="44.15436939064713" stroke="#dce6e3" stroke-dasharray=""/><text x="58" y="48.15436939064713" text-anchor="end" fill="#536d68" font-size="12">0.9</text>
+ <text x="77.00176669611157" y="226" text-anchor="middle" fill="#536d68" font-size="12">2</text><text x="253.67137785629762" y="226" text-anchor="middle" fill="#536d68" font-size="12">3</text><text x="430.34098901648366" y="226" text-anchor="middle" fill="#536d68" font-size="12">4</text>
+ <line x1="64" y1="208" x2="624" y2="208" stroke="#9fb4ae" stroke-dasharray=""/><line x1="253.67137785629762" y1="22" x2="253.67137785629762" y2="208" stroke="#087458" stroke-dasharray="5 3"/><text x="340" y="249" text-anchor="middle" fill="#536d68" font-size="12">峰值供电电流 (mA)</text>
+ <circle cx="77" cy="196" r="5" fill="#748782" stroke="#fff" stroke-width="1.6"><title>原设计</title></circle><text x="69" y="200" text-anchor="end" fill="#536d68" font-size="12">原设计</text>
+ <circle cx="607" cy="34" r="6" fill="#b24b32" stroke="#fff" stroke-width="1.6"><title>电阻 (Ω) 200 · 4.99994 mA / 0.917914 V</title></circle><text x="607" y="22" text-anchor="middle" fill="#b24b32" font-size="12">200Ω</text><circle cx="430.3339222320373" cy="64.18422295701467" r="6" fill="#b27a21" stroke="#fff" stroke-width="1.6"><title>电阻 (Ω) 250 · 3.99996 mA / 0.864664 V</title></circle><text x="430.3339222320373" y="85.18422295701467" text-anchor="middle" fill="#b27a21" font-size="12">250Ω</text><circle cx="259.02093368222813" cy="112.04818138875767" r="6" fill="#b27a21" stroke="#fff" stroke-width="1.6"><title>电阻 (Ω) 330 · 3.03028 mA / 0.780224 V</title></circle><text x="259.02093368222813" y="100.04818138875767" text-anchor="middle" fill="#b27a21" font-size="12">330Ω</text><circle cx="194.7785629760496" cy="136.88880491261222" r="10" fill="none" stroke="#076a55" stroke-width="1.6"/><circle cx="194.7785629760496" cy="136.88880491261222" r="6" fill="#076a55" stroke="#fff" stroke-width="1.6"><title>电阻 (Ω) 375 · 2.66665 mA / 0.736401 V</title></circle><text x="194.7785629760496" y="157.88880491261222" text-anchor="middle" fill="#076a55" font-size="12">375Ω</text><circle cx="134.52009200153333" cy="164.67246102975906" r="6" fill="#076a55" stroke="#fff" stroke-width="1.6"><title>电阻 (Ω) 430 · 2.32557 mA / 0.687386 V</title></circle><text x="134.52009200153333" y="152.67246102975906" text-anchor="middle" fill="#076a55" font-size="12">430Ω</text><circle cx="99.55364256070933" cy="183.10552668871046" r="6" fill="#076a55" stroke="#fff" stroke-width="1.6"><title>电阻 (Ω) 470 · 2.12765 mA / 0.654867 V</title></circle><text x="99.55364256070933" y="204.10552668871046" text-anchor="middle" fill="#076a55" font-size="12">470Ω</text></svg></div>
+ <small>浅绿区符合试算预算。绿点为帕累托最优，蓝点为其他可行候选，金色超预算，红色未通过原检查或目标检验。圈出的候选在优先指标上领先。</small></div>
+ <details><summary>怎样理解最优候选</summary><p class="hint">分别取两个指标在全部工况下的最差值，最差工况可以不同。仅比较可行候选。如果没有其他候选在两项上都不差，且至少一项更好，该点就在帕累托前沿。原设计单独标出。比较只覆盖本批测试过的参数。</p></details></div><div class="scroller"><table><thead><tr><th>设计方案</th><th>最差工况 · 建立电压</th><th>裕量变化 (V)</th><th>峰值供电电流 (mA)</th><th>通过项</th><th>结论</th></tr></thead>
+ <tbody><tr><td>原设计 R2</td><td data-label="最差工况">0.632119 V<small>C200</small></td><td data-label="裕量变化">—</td><td data-label="峰值供电电流" class="">1.99999 mA
+ <small>C200 · 余量 1.00001</small></td><td data-label="通过项">4/4</td><td>基线</td></tr><tr><td><b>电阻 (Ω)　500 → 200</b><small>#5-1　建立电压 · C200　预计 0.917915 V</small></td>
+  <td data-label="最差工况">0.917914 V<small>C200</small></td>
+  <td data-label="裕量变化 (V)" class="gain">+0.285795</td>
+  <td data-label="峰值供电电流" class="loss">4.99994 mA
+ <small>C200 · 超出 1.99994</small></td><td data-label="通过项">2/4<small>2 项裕量缩小</small></td>
+  <td><span class="loss">候选未达标 · 2 项，超出预算 · C200</span><small class="loss">峰值供电电流 · C100 4.99987 mA / 峰值供电电流 · C200 4.99994 mA</small>
+  <small>未入选</small>
+  </td></tr><tr><td><b>电阻 (Ω)　500 → 250</b><small>#5-2　建立电压 · C200　预计 0.864665 V</small></td>
+  <td data-label="最差工况">0.864664 V<small>C200</small></td>
+  <td data-label="裕量变化 (V)" class="gain">+0.232545</td>
+  <td data-label="峰值供电电流" class="loss">3.99996 mA
+ <small>C200 · 超出 0.99996</small></td><td data-label="通过项">4/4<small>2 项裕量缩小</small></td>
+  <td><span class="loss">超出预算 · C200</span>
+  <small>未入选</small>
+  </td></tr><tr><td><b>电阻 (Ω)　500 → 330</b><small>#5-3　建立电压 · C200　预计 0.780225 V</small></td>
+  <td data-label="最差工况">0.780224 V<small>C200</small></td>
+  <td data-label="裕量变化 (V)" class="gain">+0.148105</td>
+  <td data-label="峰值供电电流" class="loss">3.03028 mA
+ <small>C200 · 超出 0.03028</small></td><td data-label="通过项">4/4<small>2 项裕量缩小</small></td>
+  <td><span class="loss">超出预算 · C200</span>
+  <small>未入选</small>
+  </td></tr><tr><td><b>电阻 (Ω)　500 → 375</b><small>#5-4　建立电压 · C200　预计 0.736403 V</small></td>
+  <td data-label="最差工况">0.736401 V<small>C200</small></td>
+  <td data-label="裕量变化 (V)" class="gain">+0.104282</td>
+  <td data-label="峰值供电电流" class="">2.66665 mA
+ <small>C200 · 余量 0.33335</small></td><td data-label="通过项">4/4<small>2 项裕量缩小</small></td>
+  <td><span class="gain">裕量最大</span>
+  <small>已采用</small>
+  </td></tr><tr><td><b>电阻 (Ω)　500 → 430</b><small>#5-5　建立电压 · C200　预计 0.687387 V</small></td>
+  <td data-label="最差工况">0.687386 V<small>C200</small></td>
+  <td data-label="裕量变化 (V)" class="gain">+0.055267</td>
+  <td data-label="峰值供电电流" class="">2.32557 mA
+ <small>C200 · 余量 0.67443</small></td><td data-label="通过项">4/4<small>2 项裕量缩小</small></td>
+  <td><span class="">可比较</span>
+  <small>未入选</small>
+  </td></tr><tr><td><b>电阻 (Ω)　500 → 470</b><small>#5-6　建立电压 · C200　预计 0.654869 V</small></td>
+  <td data-label="最差工况">0.654867 V<small>C200</small></td>
+  <td data-label="裕量变化 (V)" class="gain">+0.022748</td>
+  <td data-label="峰值供电电流" class="">2.12765 mA
+ <small>C200 · 余量 0.87235</small></td><td data-label="通过项">4/4<small>2 项裕量缩小</small></td>
+  <td><span class="">可比较</span>
+  <small>未入选</small>
+  </td></tr></tbody></table></div>
+ <p class="hint">按每个方案在所有工况中的最小裕量比较。裕量变化相对原设计，正值表示改善。</p>
+ <p class="hint">决定 · 本地用户　在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p>
+ 
+ </section><details class="trialCompare" open><summary>方案对比　·　V1 / R2　·　6 个实验</summary>
+  <p class="hint">下方小字为候选减去原设计的读数差。红色表示裕量缩小，超限单独标出。</p>
+  <div class="scroller"><table><thead><tr><th>方案</th><th>通过项</th><th>峰值供电电流<small>C100 · mA</small></th><th>峰值供电电流<small>C200 · mA</small></th><th>建立电压<small>C200 · V</small></th><th>决定</th></tr></thead><tbody>
+   <tr><td>原设计 R2</td><td class="">4/4</td>
+   <td class="">1.99998</td><td class="">1.99999</td><td class="">0.632119</td>
+   <td>基线</td></tr><tr><td>#5-1　电阻 (Ω)　500 → 200</td><td class="loss">2/4</td>
+   <td class="loss">4.99987<small class="loss">超限 · +2.99989</small></td><td class="loss">4.99994<small class="loss">超限 · +2.99995</small></td><td class="">0.917914<small class="gain">+0.285795</small></td>
+   <td>未入选</td></tr><tr><td>#5-2　电阻 (Ω)　500 → 250</td><td class="">4/4</td>
+   <td class="">3.99992<small class="loss">+1.99994</small></td><td class="">3.99996<small class="loss">+1.99997</small></td><td class="">0.864664<small class="gain">+0.232545</small></td>
+   <td>未入选</td></tr><tr><td>#5-3　电阻 (Ω)　500 → 330</td><td class="">4/4</td>
+   <td class="">3.03026<small class="loss">+1.03028</small></td><td class="">3.03028<small class="loss">+1.03029</small></td><td class="">0.780224<small class="gain">+0.148105</small></td>
+   <td>未入选</td></tr><tr><td>#5-4　电阻 (Ω)　500 → 375</td><td class="">4/4</td>
+   <td class="">2.66663<small class="loss">+0.66665</small></td><td class="">2.66665<small class="loss">+0.66666</small></td><td class="">0.736401<small class="gain">+0.104282</small></td>
+   <td>已采用</td></tr><tr><td>#5-5　电阻 (Ω)　500 → 430</td><td class="">4/4</td>
+   <td class="">2.32555<small class="loss">+0.32557</small></td><td class="">2.32557<small class="loss">+0.32558</small></td><td class="">0.687386<small class="gain">+0.055267</small></td>
+   <td>未入选</td></tr><tr><td>#5-6　电阻 (Ω)　500 → 470</td><td class="">4/4</td>
+   <td class="">2.12764<small class="loss">+0.12766</small></td><td class="">2.12765<small class="loss">+0.12766</small></td><td class="">0.654867<small class="gain">+0.022748</small></td>
+   <td>未入选</td></tr></tbody></table></div></details><p>验证单 #3 · 已回传 · 本地用户 / 教学基线 · 1 kΩ → 500 Ω / Pebe8953fa24848bd.M1.v1 · 核对 100 µs 建立电压和供电峰值。 · 已复算 4 份日志，逐轮通过 3/4 → 4/4</p><div class="trialCard"><div class="split"><div><small>实验 #5-1　·　基于 V1 / R2　·　R2 · 参数对照　·　本地用户</small>
+ <h3>电阻 (Ω)　500 → 200</h3></div><span class="badge fail">未入选</span></div>
+ <p>按 1 V 阶跃和 200 nF 负载估算 100 µs 时的输出电压。</p><p class="hint">关注　理想阶跃峰值电流约 5 mA，需复查模块上限与本批预算。</p>
+ <div class="trialFocus">E2　C200 · 建立电压</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.917915 <small>V</small></strong></div><div><small>候选实测</small><strong>0.917914 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.000001 <small>V</small></strong></div></div>
+ <div class="verdict blocked"><b>暂不能采用 · 候选未达标 · 2 项，超出批次预算 · ipeak_ma / C200</b>
+ <p>基线 4/4　→　候选 2/4　·　2 项裕量缩小　·　4 份日志已核对</p>
+ <p>C200 · 峰值供电电流　1.99999 → 4.99994 mA　要求 ≤ 4.5 mA</p>
+ </div>
+ <details open><summary>逐项对照 · 4 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>峰值供电电流 · C100</td><td>≤ 4.5 mA</td><td>1.99998</td><td><b>4.99987</b></td><td class="loss">-2.99989</td><td class="loss">超限</td></tr><tr><td>峰值供电电流 · C200</td><td>≤ 4.5 mA</td><td>1.99999</td><td><b>4.99994</b></td><td class="loss">-2.99995</td><td class="loss">超限</td></tr><tr><td>建立电压 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.917914</b></td><td class="gain">+0.285795</td><td class="">通过</td></tr><tr><td>建立电压 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.993262</b></td><td class="gain">+0.128598</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 本地用户 · 12/15 22:51　在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p>
+ </div><div class="trialCard"><div class="split"><div><small>实验 #5-2　·　基于 V1 / R2　·　R2 · 参数对照　·　本地用户</small>
+ <h3>电阻 (Ω)　500 → 250</h3></div><span class="badge fail">未入选</span></div>
+ <p>按 1 V 阶跃和 200 nF 负载估算 100 µs 时的输出电压。</p><p class="hint">关注　理想阶跃峰值电流约 4 mA，需复查模块上限与本批预算。</p>
+ <div class="trialFocus">E2　C200 · 建立电压</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.864665 <small>V</small></strong></div><div><small>候选实测</small><strong>0.864664 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.000001 <small>V</small></strong></div></div>
+ <div class="verdict blocked"><b>暂不能采用 · 超出批次预算 · ipeak_ma / C200</b>
+ <p>基线 4/4　→　候选 4/4　·　2 项裕量缩小　·　4 份日志已核对</p>
+ <p>C200 · 峰值供电电流　1.99999 → 3.99996 mA　要求 ≤ 4.5 mA</p>
+ </div>
+ <details open><summary>逐项对照 · 4 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>建立电压 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.864664</b></td><td class="gain">+0.232545</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C100</td><td>≤ 4.5 mA</td><td>1.99998</td><td><b>3.99992</b></td><td class="loss">-1.99994</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C200</td><td>≤ 4.5 mA</td><td>1.99999</td><td><b>3.99996</b></td><td class="loss">-1.99997</td><td class="">通过</td></tr><tr><td>建立电压 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.981684</b></td><td class="gain">+0.11702</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 本地用户 · 12/15 22:51　在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p>
+ </div><div class="trialCard"><div class="split"><div><small>实验 #5-3　·　基于 V1 / R2　·　R2 · 参数对照　·　本地用户</small>
+ <h3>电阻 (Ω)　500 → 330</h3></div><span class="badge fail">未入选</span></div>
+ <p>按 1 V 阶跃和 200 nF 负载估算 100 µs 时的输出电压。</p><p class="hint">关注　理想阶跃峰值电流约 3.0303 mA，需复查模块上限与本批预算。</p>
+ <div class="trialFocus">E2　C200 · 建立电压</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.780225 <small>V</small></strong></div><div><small>候选实测</small><strong>0.780224 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.000001 <small>V</small></strong></div></div>
+ <div class="verdict blocked"><b>暂不能采用 · 超出批次预算 · ipeak_ma / C200</b>
+ <p>基线 4/4　→　候选 4/4　·　2 项裕量缩小　·　4 份日志已核对</p>
+ <p>C200 · 峰值供电电流　1.99999 → 3.03028 mA　要求 ≤ 4.5 mA</p>
+ </div>
+ <details open><summary>逐项对照 · 4 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>建立电压 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.780224</b></td><td class="gain">+0.148105</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C100</td><td>≤ 4.5 mA</td><td>1.99998</td><td><b>3.03026</b></td><td class="loss">-1.03028</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C200</td><td>≤ 4.5 mA</td><td>1.99999</td><td><b>3.03028</b></td><td class="loss">-1.03029</td><td class="">通过</td></tr><tr><td>建立电压 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.951699</b></td><td class="gain">+0.087035</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 本地用户 · 12/15 22:51　在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p>
+ </div><div class="trialCard"><div class="split"><div><small>实验 #5-4　·　基于 V1 / R2　·　R2 · 参数对照　·　本地用户</small>
+ <h3>电阻 (Ω)　500 → 375</h3></div><span class="badge done">已采用</span></div>
+ <p>按 1 V 阶跃和 200 nF 负载估算 100 µs 时的输出电压。</p><p class="hint">关注　理想阶跃峰值电流约 2.66667 mA，需复查模块上限与本批预算。</p>
+ <div class="trialFocus">E2　C200 · 建立电压</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.736403 <small>V</small></strong></div><div><small>候选实测</small><strong>0.736401 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.000002 <small>V</small></strong></div></div>
+ <div class="verdict "><b>全部门限通过 · 目标改善</b>
+ <p>基线 4/4　→　候选 4/4　·　2 项裕量缩小　·　4 份日志已核对</p>
+ <p>C200 · 峰值供电电流　1.99999 → 2.66665 mA　要求 ≤ 4.5 mA</p>
+ </div>
+ <details open><summary>逐项对照 · 4 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>建立电压 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.736401</b></td><td class="gain">+0.104282</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C100</td><td>≤ 4.5 mA</td><td>1.99998</td><td><b>2.66663</b></td><td class="loss">-0.66665</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C200</td><td>≤ 4.5 mA</td><td>1.99999</td><td><b>2.66665</b></td><td class="loss">-0.66666</td><td class="">通过</td></tr><tr><td>建立电压 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.930516</b></td><td class="gain">+0.065852</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 本地用户 · 12/15 22:51　在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p>
+ </div><div class="trialCard"><div class="split"><div><small>实验 #5-5　·　基于 V1 / R2　·　R2 · 参数对照　·　本地用户</small>
+ <h3>电阻 (Ω)　500 → 430</h3></div><span class="badge done">未入选</span></div>
+ <p>按 1 V 阶跃和 200 nF 负载估算 100 µs 时的输出电压。</p><p class="hint">关注　理想阶跃峰值电流约 2.32558 mA，需复查模块上限与本批预算。</p>
+ <div class="trialFocus">E2　C200 · 建立电压</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.687387 <small>V</small></strong></div><div><small>候选实测</small><strong>0.687386 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.000001 <small>V</small></strong></div></div>
+ <div class="verdict "><b>全部门限通过 · 目标改善</b>
+ <p>基线 4/4　→　候选 4/4　·　2 项裕量缩小　·　4 份日志已核对</p>
+ <p>C200 · 峰值供电电流　1.99999 → 2.32557 mA　要求 ≤ 4.5 mA</p>
+ </div>
+ <details open><summary>逐项对照 · 4 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>建立电压 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.687386</b></td><td class="gain">+0.055267</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C100</td><td>≤ 4.5 mA</td><td>1.99998</td><td><b>2.32555</b></td><td class="loss">-0.32557</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C200</td><td>≤ 4.5 mA</td><td>1.99999</td><td><b>2.32557</b></td><td class="loss">-0.32558</td><td class="">通过</td></tr><tr><td>建立电压 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.902273</b></td><td class="gain">+0.037609</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 本地用户 · 12/15 22:51　在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p>
+ </div><div class="trialCard"><div class="split"><div><small>实验 #5-6　·　基于 V1 / R2　·　R2 · 参数对照　·　本地用户</small>
+ <h3>电阻 (Ω)　500 → 470</h3></div><span class="badge done">未入选</span></div>
+ <p>按 1 V 阶跃和 200 nF 负载估算 100 µs 时的输出电压。</p><p class="hint">关注　理想阶跃峰值电流约 2.12766 mA，需复查模块上限与本批预算。</p>
+ <div class="trialFocus">E2　C200 · 建立电压</div><div class="trialStats"><div><small>原设计</small><strong>0.632119 <small>V</small></strong></div><div><small>事前预测</small><strong>0.654869 <small>V</small></strong></div><div><small>候选实测</small><strong>0.654867 <small>V</small></strong></div><div><small>实测 − 预测</small><strong>-0.000002 <small>V</small></strong></div></div>
+ <div class="verdict "><b>全部门限通过 · 目标改善</b>
+ <p>基线 4/4　→　候选 4/4　·　2 项裕量缩小　·　4 份日志已核对</p>
+ <p>C200 · 峰值供电电流　1.99999 → 2.12765 mA　要求 ≤ 4.5 mA</p>
+ </div>
+ <details open><summary>逐项对照 · 4 项</summary><div class="scroller"><table><thead><tr><th>指标与工况</th><th>验收要求</th><th>复跑基线</th><th>候选实测</th><th>裕量变化</th><th>结果</th></tr></thead><tbody><tr><td>建立电压 · C200</td><td>≥ 0.6 V</td><td>0.632119</td><td><b>0.654867</b></td><td class="gain">+0.022748</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C100</td><td>≤ 4.5 mA</td><td>1.99998</td><td><b>2.12764</b></td><td class="loss">-0.12766</td><td class="">通过</td></tr><tr><td>峰值供电电流 · C200</td><td>≤ 4.5 mA</td><td>1.99999</td><td><b>2.12765</b></td><td class="loss">-0.12766</td><td class="">通过</td></tr><tr><td>建立电压 · C100</td><td>≥ 0.6 V</td><td>0.864664</td><td><b>0.880883</b></td><td class="gain">+0.016219</td><td class="">通过</td></tr></tbody></table></div></details>
+ <p class="hint">决策人 本地用户 · 12/15 22:51　在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p>
+ </div>
+ </article>
+ <h2>设计经验</h2><h2>变更记录</h2><p>#1　12/15 22:50 · 本地用户 ·  · 建立项目 · 教学练习。在给定峰值电流预算下，提高 100 µs 时两档负载的最低输出电压。</p><p>#2　12/15 22:50 · 本地用户 · RC 驱动级 · 冻结规格 V1 · </p><p>#3　12/15 22:50 · 本地用户 · RC 驱动级 · 下发验证单 #3 · 本地用户 · 教学基线 · 1 kΩ → 500 Ω · 4 次分析</p><p>#4　12/15 22:50 · 本地用户 · RC 驱动级 · 接收验证单 #3 · 4 份日志 · 教学基线 · 1 kΩ → 500 Ω · 基线仿真 3/4 → 候选复测 4/4</p><p>#5　12/15 22:50 · 本地用户 · RC 驱动级 · 冻结批量对照 #5 · 6 个方案 · R2 · 参数对照 · R2 · 按最差工况比较 v100 · 24 次分析 · 预算 ipeak_ma &lt;= 3 mA · 教学假设 · 驱动级在本次系统分配中最多可提供 3 mA。</p><p>#6　12/15 22:51 · 本地用户 · RC 驱动级 · 复算设计实验 #5-1 · 候选未达标 · 2 项，超出批次预算 · ipeak_ma / C200</p><p>#7　12/15 22:51 · 本地用户 · RC 驱动级 · 复算设计实验 #5-2 · 超出批次预算 · ipeak_ma / C200</p><p>#8　12/15 22:51 · 本地用户 · RC 驱动级 · 复算设计实验 #5-3 · 超出批次预算 · ipeak_ma / C200</p><p>#9　12/15 22:51 · 本地用户 · RC 驱动级 · 复算设计实验 #5-4 · 候选满足所有门限，等待工程师决策</p><p>#10　12/15 22:51 · 本地用户 · RC 驱动级 · 复算设计实验 #5-5 · 候选满足所有门限，等待工程师决策</p><p>#11　12/15 22:51 · 本地用户 · RC 驱动级 · 复算设计实验 #5-6 · 候选满足所有门限，等待工程师决策</p><p>#12　12/15 22:51 · 本地用户 · RC 驱动级 · 采用候选 · 实验 #5-4 · 在峰值 3 mA 分配下，375 Ω 在本批可行候选中的最差建立电压最高。</p></html>

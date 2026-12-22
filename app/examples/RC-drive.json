@@ -1,0 +1,67 @@
+{
+  "format": "chipskills/1",
+  "title": "RC · 建立电压与驱动电流",
+  "version": "1.0",
+  "description": "教学条件，1 V 幅度、1 ns 上升沿。100 nF 与 200 nF 两档负载，检查 100 µs 时的输出电压与 0 至 100 µs 内电压源向负载提供的峰值电流。",
+  "nodes": [
+    {
+      "id": "input",
+      "name": "设计参数",
+      "type": "input",
+      "config": {
+        "rows": "[\n  {\n    \"label\": \"design\",\n    \"r_ohm\": 1000,\n    \"next_r_ohm\": 500\n  }\n]"
+      },
+      "x": 24,
+      "y": 40
+    },
+    {
+      "id": "base",
+      "name": "基线仿真",
+      "type": "bench",
+      "config": {
+        "plan": "{\n  \"domain\": {\n    \"r_ohm\": [\n      200,\n      250,\n      330,\n      375,\n      430,\n      470,\n      500,\n      1000\n    ]\n  },\n  \"singleChange\": true,\n  \"cases\": [\n    {\n      \"label\": \"C100\",\n      \"c_nf\": 100\n    },\n    {\n      \"label\": \"C200\",\n      \"c_nf\": 200\n    }\n  ],\n  \"analyses\": [\n    {\n      \"net\": \"* ChipSkills RC\\nV1 in 0 PULSE(0 1 0 1n 1n 2m 4m)\\nR1 in out {{r_ohm}}\\nC1 out 0 {{c_nf}}n\",\n      \"analysis\": \".tran 0.2u 500u\",\n      \"measures\": \".meas tran v100 FIND v(out) AT=100u\\n.meas tran idrive_min MIN i(V1) FROM=0 TO=100u\"\n    }\n  ],\n  \"formulas\": \"ipeak_ma = -1000 * idrive_min\",\n  \"rules\": \"v100 >= 0.60\\nipeak_ma <= 4.5\"\n}",
+        "source": "",
+        "bind": "{\"r_ohm\":\"r_ohm\"}"
+      },
+      "x": 300,
+      "y": 40
+    },
+    {
+      "id": "retest",
+      "name": "候选复测",
+      "type": "bench",
+      "config": {
+        "plan": "",
+        "source": "base",
+        "bind": "{\"r_ohm\":\"next_r_ohm\"}"
+      },
+      "x": 576,
+      "y": 40
+    },
+    {
+      "id": "report",
+      "type": "report",
+      "name": "对照报告",
+      "config": {},
+      "x": 852,
+      "y": 40
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "port": "next",
+      "to": "base"
+    },
+    {
+      "from": "base",
+      "port": "next",
+      "to": "retest"
+    },
+    {
+      "from": "retest",
+      "port": "next",
+      "to": "report"
+    }
+  ]
+}

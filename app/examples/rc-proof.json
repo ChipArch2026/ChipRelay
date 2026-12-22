@@ -1,0 +1,163 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct",
+  "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "engine": "ngspice-46-wasm/relay-study-1",
+  "when": "2026-12-20T07:15:47.348Z",
+  "choices": [
+    {
+      "choice": 3,
+      "model": "Qwen2.5-1.5B-Instruct",
+      "basis": "8927caf643a3ed1521b348886750be03ae40ca24b98380a1b6b0db1cb472352d",
+      "options": [
+        1,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "choice": 4,
+      "model": "Qwen2.5-1.5B-Instruct",
+      "basis": "050583a0aa2344806c6ca93d7284bcbebc3f9781e034f604d67b59f6e2be0ca2",
+      "options": [
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "choice": 2,
+      "model": "Qwen2.5-1.5B-Instruct",
+      "basis": "6146e6d54ddbeb15708661a35fc908b6e8a34d2873f816c2d3cce967d916c139",
+      "options": [
+        2,
+        1
+      ]
+    },
+    {
+      "choice": 1,
+      "model": "Qwen2.5-1.5B-Instruct",
+      "basis": "3cb72901335de21e00dc9d37989ddc67b247b1a353f378901026a97055c6bbe3",
+      "options": [
+        1
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "round": 1,
+      "via": "baseline",
+      "setting": {
+        "r_ohm": 1000
+      },
+      "passed": 1,
+      "ok": false,
+      "miss": 0,
+      "values": [
+        [
+          "V100",
+          0.393468,
+          "c_nf=200"
+        ],
+        [
+          "Peak",
+          0.9999970000000001,
+          "c_nf=200"
+        ]
+      ],
+      "recommended": false
+    },
+    {
+      "round": 2,
+      "via": "model",
+      "setting": {
+        "r_ohm": 250
+      },
+      "passed": 2,
+      "ok": true,
+      "miss": 0,
+      "values": [
+        [
+          "V100",
+          0.864664,
+          "c_nf=200"
+        ],
+        [
+          "Peak",
+          3.99996,
+          "c_nf=200"
+        ]
+      ],
+      "recommended": true
+    },
+    {
+      "round": 3,
+      "via": "model",
+      "setting": {
+        "r_ohm": 220
+      },
+      "passed": 0,
+      "ok": false,
+      "miss": 2,
+      "values": [
+        [
+          "V100",
+          0.896968,
+          "c_nf=200"
+        ],
+        [
+          "Peak",
+          4.5454,
+          "c_nf=200"
+        ]
+      ],
+      "recommended": false
+    },
+    {
+      "round": 4,
+      "via": "model",
+      "setting": {
+        "r_ohm": 330
+      },
+      "passed": 2,
+      "ok": true,
+      "miss": 0,
+      "values": [
+        [
+          "V100",
+          0.780224,
+          "c_nf=200"
+        ],
+        [
+          "Peak",
+          3.0302800000000003,
+          "c_nf=200"
+        ]
+      ],
+      "recommended": false
+    },
+    {
+      "round": 5,
+      "via": "model",
+      "setting": {
+        "r_ohm": 500
+      },
+      "passed": 2,
+      "ok": true,
+      "miss": 0,
+      "values": [
+        [
+          "V100",
+          0.632119,
+          "c_nf=200"
+        ],
+        [
+          "Peak",
+          1.9999900000000002,
+          "c_nf=200"
+        ]
+      ],
+      "recommended": false
+    }
+  ]
+}

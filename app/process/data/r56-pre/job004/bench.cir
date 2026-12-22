@@ -1,0 +1,85 @@
+ChipRelay SKY130A fixed core
+.lib "/usr/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" sf
+.subckt RELAY8 VP VM OUT VDD VSS BIAS VX
+XM1_1 VD VM TAIL VSS sky130_fd_pr__nfet_01v8 w=8 l=1
+XM2_1 VX VP TAIL VSS sky130_fd_pr__nfet_01v8 w=8 l=1
+XM3_1 VD VD VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM4_1 VX VD VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM5_1 TAIL BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM6_1 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_2 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_3 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_4 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_5 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_6 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_7 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_8 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_9 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_10 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_11 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_12 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_13 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_14 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_15 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM6_16 OUT VX VDD VDD sky130_fd_pr__pfet_01v8 w=6 l=1
+XM7_1 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_2 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_3 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_4 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_5 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_6 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_7 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM7_8 OUT BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+XM8_1 BIAS BIAS VSS VSS sky130_fd_pr__nfet_01v8 w=6 l=1
+.ends RELAY8
+Vdd rail 0 1.8
+Vin vp 0 dc 0.9 ac 1 pwl(0 0.9 10n 0.9 11n 1.0 310n 1.0)
+Iref rail bias 12u
+Rzero vx cnode 5600
+Cc cnode out 2p
+Xdut vp vm out rail 0 bias vx RELAY8
+CL out 0 5p
+Ebuf sense 0 out 0 1
+Rfb sense vm 1meg
+Cfb vm 0 10k
+.temp 27
+.option num_threads=1 reltol=1e-5 vntol=1e-9 abstol=1e-14
+.control
+set num_threads=1
+set numdgt=12
+set wr_singlescale
+save v(out) v(vm) v(vp) i(Vdd)
+alter cl=5p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata a5.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata t5.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=8p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata a8.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata t8.txt v(out) v(vp) i(Vdd)
+destroy all
+alter cl=16p
+alter rfb=1meg
+alter cfb=10k
+ac dec 100 1 1G
+wrdata a16.txt v(out) v(vm)
+alter rfb=0.01
+alter cfb=1e-18
+tran 0.15n 310n 0 0.15n
+wrdata t16.txt v(out) v(vp) i(Vdd)
+destroy all
+echo RELAY_COMPLETE
+quit
+.endc
+.end

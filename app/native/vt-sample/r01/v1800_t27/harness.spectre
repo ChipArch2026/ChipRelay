@@ -1,0 +1,55 @@
+* ChipRelay native amplifier
+simulator lang=spectre
+model Tn mos1 type=n vto=0.45 kp=200u lambda=0.04
+model Tp mos1 type=p vto=-0.45 kp=100u lambda=0.04
+subckt RelayDut (vdd vss vp vm out)
+
+// Library name: Relay_6b3fbb9325b0
+// Cell name: CR_r01
+// View name: schematic
+M7 (out bias vss vss) Tn w=80u l=1u
+M2 (vx vp tail vss) Tn w=16u l=1u
+M1 (vd vm tail vss) Tn w=16u l=1u
+M5 (tail bias vss vss) Tn w=10u l=1u
+M8 (bias bias vss vss) Tn w=10u l=1u
+M6 (out vx vdd vdd) Tp w=320u l=1u
+M4 (vx vd vdd vdd) Tp w=20u l=1u
+M3 (vd vd vdd vdd) Tp w=20u l=1u
+CC (vx out) capacitor c=2p
+Iref (vdd bias) isource dc=24u type=dc
+
+ends RelayDut
+VAC (vp 0) vsource dc=0.9 mag=1
+VSTEP (vin 0) vsource type=pwl wave=[0 0.9 10n 0.9 11n 1 310n 1]
+Vdda5 (ra5 0) vsource dc=1.8
+Xa5 (ra5 0 vp vma5 a5) RelayDut
+CLa5 (a5 0) capacitor c=5p
+Ebufa5 (sa5 0 a5 0) vcvs gain=1
+Rfba5 (sa5 vma5) resistor r=1M
+Cfba5 (vma5 0) capacitor c=10k
+Vddt5 (rt5 0) vsource dc=1.8
+Xt5 (rt5 0 vin t5 t5) RelayDut
+CLt5 (t5 0) capacitor c=5p
+Vdda8 (ra8 0) vsource dc=1.8
+Xa8 (ra8 0 vp vma8 a8) RelayDut
+CLa8 (a8 0) capacitor c=8p
+Ebufa8 (sa8 0 a8 0) vcvs gain=1
+Rfba8 (sa8 vma8) resistor r=1M
+Cfba8 (vma8 0) capacitor c=10k
+Vddt8 (rt8 0) vsource dc=1.8
+Xt8 (rt8 0 vin t8 t8) RelayDut
+CLt8 (t8 0) capacitor c=8p
+Vdda16 (ra16 0) vsource dc=1.8
+Xa16 (ra16 0 vp vma16 a16) RelayDut
+CLa16 (a16 0) capacitor c=16p
+Ebufa16 (sa16 0 a16 0) vcvs gain=1
+Rfba16 (sa16 vma16) resistor r=1M
+Cfba16 (vma16 0) capacitor c=10k
+Vddt16 (rt16 0) vsource dc=1.8
+Xt16 (rt16 0 vin t16 t16) RelayDut
+CLt16 (t16 0) capacitor c=16p
+options1 options temp=27 tnom=27 reltol=1e-6 vabstol=1e-9 iabstol=1e-14 gmin=1e-12
+saveOptions options save=selected
+save vin vma5 a5 Vddt5:p t5 vma8 a8 Vddt8:p t8 vma16 a16 Vddt16:p t16
+ac ac start=1 stop=1G dec=200
+tran tran stop=310n maxstep=0.1n strobeperiod=0.1n errpreset=conservative
